@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Kaizen OS" />
+<meta name="theme-color" content="#161920" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%231e232c'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%236eb29f' stroke-width='14'/%3E%3Cpath d='M65 92l17 17 34-36' fill='none' stroke='%23d7dde6' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>Kaizen Master Operating Dashboard (2027–2038) — Soft Colour Edition</title>
+<style>
+  :root {
+    color-scheme: dark;
+
+    /* Eye-friendly, low-glare soft dark slate base */
+    --bg: #161920;
+    --surface: #1e232c;
+    --surface-2: #252b36;
+    --surface-hover: #242a35;
+    --border: #2e3543;
+    --border-strong: #3d4658;
+
+    /* Soft misty off-white typography (low glare, zero harsh pure-white) */
+    --text: #d7dde6;
+    --text-muted: #9aa5b6;
+    --text-soft: #788496;
+
+    /* Primary soft slate-blue accent */
+    --accent: #7da5be;
+    --accent-soft: #23303b;
+
+    /* 4 Muted, Colourful, Eye-Friendly Dark-Mode Category Palettes */
+    --cat-campus: #7da2cc;
+    --cat-campus-bg: #202a37;
+    --cat-campus-bd: #35475e;
+    --cat-campus-tx: #adc7e4;
+
+    --cat-sebi: #a98ec8;
+    --cat-sebi-bg: #282234;
+    --cat-sebi-bd: #443859;
+    --cat-sebi-tx: #cbb7e2;
+
+    --cat-ai: #6eb29f;
+    --cat-ai-bg: #1d2d2a;
+    --cat-ai-bd: #314d47;
+    --cat-ai-tx: #a1d4c5;
+
+    --cat-fin: #d4986c;
+    --cat-fin-bg: #2f251f;
+    --cat-fin-bd: #513e31;
+    --cat-fin-tx: #e6bc9c;
+
+    --rose-soft: #d98c93;
+    --rose-bg: #312124;
+    --rose-bd: #57363c;
+
+    --radius: 12px;
+    --shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(169, 142, 200, 0.09), transparent 36%),
+      radial-gradient(circle at 92% 6%, rgba(110, 178, 159, 0.09), transparent 38%),
+      radial-gradient(circle at 50% 98%, rgba(212, 152, 108, 0.07), transparent 42%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 18px 16px 52px;
+  }
+
+  /* Soft Colourful Dark Header Banner */
+  .topbar-card {
+    background: linear-gradient(135deg, #1d232e 0%, #24202f 38%, #1c2726 72%, #29221e 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .accent-ribbon {
+    height: 4px;
+    background: linear-gradient(90deg, var(--cat-campus) 0%, var(--cat-sebi) 33%, var(--cat-ai) 66%, var(--cat-fin) 100%);
+    opacity: 0.9;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .brand h1 {
+    font-size: 18.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0;
+  }
+  .brand .sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* Segmented 3-Sheet Toggle */
+  .sheet-switch {
+    display: inline-flex;
+    background: rgba(20, 24, 31, 0.72);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .sheet-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    white-space: nowrap;
+  }
+  .sheet-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+  .sheet-btn.active {
+    background: var(--surface-2);
+    color: var(--cat-campus-tx);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Utility buttons */
+  .util-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn-ghost {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+  .btn-primary {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #14181f;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn-primary:hover { filter: brightness(1.09); }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 15px 17px;
+    margin-bottom: 13px;
+  }
+
+  /* All-21 Roadmaps Filter Strip */
+  .filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .filter-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-soft);
+  }
+  .rm-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rm-grid.collapsed { display: none; }
+  .rm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--chip-bd, var(--border));
+    background: var(--chip-bg, var(--surface-2));
+    color: var(--chip-tx, var(--text-muted));
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .rm-chip:hover {
+    filter: brightness(1.13);
+    transform: translateY(-0.5px);
+  }
+  .rm-chip.active {
+    background: var(--chip-active, var(--accent));
+    border-color: var(--chip-active, var(--accent));
+    color: #14181f;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
+  }
+  .rm-chip.post-campus {
+    border-style: dashed;
+    opacity: 0.86;
+  }
+  .rm-chip.post-campus.active {
+    border-style: solid;
+    opacity: 1;
+  }
+  .chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--chip-dot, var(--accent));
+    flex-shrink: 0;
+  }
+  .rm-chip.active .chip-dot {
+    background: rgba(20, 24, 31, 0.78);
+  }
+  .rm-code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    opacity: 0.82;
+  }
+  .rm-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+  }
+  .rm-chip.active .rm-badge {
+    background: rgba(20, 24, 31, 0.18);
+  }
+
+  /* Week Nav Bar */
+  .week-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .week-stepper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .week-select {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    max-width: 100%;
+  }
+  .phase-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .phase-pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .phase-pill:hover { background: var(--accent-soft); color: var(--text); }
+  .phase-pill.active {
+    background: var(--cat-campus-bg);
+    border-color: var(--cat-campus-bd);
+    color: var(--cat-campus-tx);
+  }
+
+  /* Kaizen Banner */
+  .kaizen-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(90deg, var(--cat-ai-bg) 0%, #202d28 100%);
+    border: 1px solid var(--cat-ai-bd);
+    color: var(--cat-ai-tx);
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    margin-top: 11px;
+  }
+
+  /* Dynamic Circular Progress Dashboard Row */
+  .progress-dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 13px;
+    padding: 13px 15px;
+    background: linear-gradient(135deg, #1b2029 0%, #1c2629 55%, #231f2c 100%);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+  }
+  .ring-cluster {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 260px;
+  }
+  .ring-box {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+  }
+  .ring-box.mini {
+    width: 74px;
+    height: 74px;
+  }
+  .ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    display: block;
+  }
+  .ring-track {
+    fill: none;
+    stroke: #2d3442;
+  }
+  .ring-progress {
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+  }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    pointer-events: none;
+  }
+  .ring-pct {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .ring-box.mini .ring-pct {
+    font-size: 15px;
+  }
+  .ring-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+  .ring-info {
+    flex: 1;
+    min-width: 170px;
+  }
+  .ring-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .ring-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .cat-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cat-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+
+  .macro-ring-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .macro-ring-card:hover {
+    border-color: var(--cat-sebi-bd);
+    background: var(--cat-sebi-bg);
+  }
+
+  /* Collapsible Roadmap Task Groups */
+  .rm-group {
+    background: var(--surface);
+    border: 1px solid var(--grp-bd, var(--border));
+    border-radius: var(--radius);
+    margin-bottom: 11px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .rm-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--grp-bg, var(--surface-2));
+    border-bottom: 1px solid var(--grp-bd, var(--border));
+    cursor: pointer;
+    user-select: none;
+    transition: filter 0.12s ease;
+  }
+  .rm-group-head:hover { filter: brightness(1.09); }
+  .rm-group-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .cat-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .rm-group-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--grp-tx, var(--text));
+  }
+  .rm-group-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--grp-tx, var(--text-soft));
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+  .task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .task-list.collapsed { display: none; }
+  .task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 14px;
+    border-bottom: 1px solid #282f3c;
+    transition: background 0.12s ease;
+  }
+  .task-row:last-child { border-bottom: none; }
+  .task-row:hover { background: var(--surface-hover); }
+  .task-row.done { background: #1a1f27; }
+  .task-row.done .task-text {
+    text-decoration: line-through;
+    color: var(--text-soft);
+  }
+  .task-cb {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--cat-ai);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .task-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--tag-bg, var(--surface-2));
+    color: var(--tag-tx, var(--text-muted));
+    border: 1px solid var(--tag-bd, transparent);
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .task-text {
+    flex: 1;
+    font-size: 13.5px;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .task-effort {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-soft);
+    background: var(--surface-2);
+    padding: 2px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .task-del {
+    border: none;
+    background: transparent;
+    color: var(--text-soft);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 4px;
+  }
+  .task-del:hover { color: var(--rose-soft); }
+
+  /* Quick Add Task Form */
+  .quick-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border);
+  }
+  .quick-add input, .quick-add select {
+    font-family: inherit;
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .quick-add input::placeholder { color: var(--text-soft); }
+  .quick-add input:focus, .quick-add select:focus {
+    outline: 2px solid rgba(125, 162, 204, 0.35);
+    background: var(--surface);
+  }
+  .quick-add input[type="text"] { flex: 1; min-width: 180px; }
+
+  /* Post-campus preview card inside Sheet 1 */
+  .future-card {
+    border: 1px dashed var(--cat-sebi-bd);
+    background: var(--cat-sebi-bg);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .future-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--cat-sebi-tx); }
+  .future-card p { margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
+
+  /* Sheet 2: Milestones Table */
+  .ms-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #241f2f 0%, #1c2826 100%);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .ms-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 11px;
+    border-bottom: 1px solid #282f3c;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.022); }
+  tr:last-child td { border-bottom: none; }
+  tr.ms-done td { background: #1a2724; color: var(--text-soft); }
+  .wk-jump {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--cat-campus-bd);
+    background: var(--cat-campus-bg);
+    color: var(--cat-campus-tx);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .wk-jump:hover { filter: brightness(1.14); }
+  .wk-static {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+  .status-pill {
+    border: 1px solid var(--cat-fin-bd);
+    background: var(--cat-fin-bg);
+    color: var(--cat-fin-tx);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+  }
+  .status-pill.done {
+    background: var(--cat-ai-bg);
+    border-color: var(--cat-ai-bd);
+    color: var(--cat-ai-tx);
+  }
+
+  /* Sheet 3: Gantt Chart */
+  .gantt-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .gantt-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+  }
+  .gantt-inner {
+    min-width: 820px;
+    position: relative;
+  }
+  .gantt-axis {
+    display: flex;
+    margin-left: 255px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    position: relative;
+    height: 26px;
+  }
+  .gantt-tick {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-soft);
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .gantt-rows { position: relative; }
+  .gantt-row {
+    display: flex;
+    align-items: center;
+    height: 31px;
+    border-bottom: 1px solid #282f3c;
+    cursor: pointer;
+    transition: background 0.1s ease;
+  }
+  .gantt-row:hover, .gantt-row.selected {
+    background: var(--surface-2);
+  }
+  .gantt-label {
+    width: 255px;
+    padding-right: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+  .gantt-track {
+    flex: 1;
+    height: 100%;
+    position: relative;
+  }
+  .gantt-bar {
+    position: absolute;
+    top: 6px;
+    height: 19px;
+    border-radius: 6px;
+    opacity: 0.9;
+    transition: opacity 0.12s ease;
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #14181f;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .gantt-row:hover .gantt-bar { opacity: 1; }
+  .gantt-gate-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1.5px dashed rgba(217, 140, 147, 0.58);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .gantt-gate-tag {
+    position: absolute;
+    top: -22px;
+    transform: translateX(-50%);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--rose-soft);
+    background: var(--rose-bg);
+    border: 1px solid var(--rose-bd);
+    border-radius: 5px;
+    padding: 1px 5px;
+    white-space: nowrap;
+    pointer-events: auto;
+    cursor: help;
+    z-index: 3;
+  }
+  .gantt-detail {
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #2b3443;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 680px) {
+    .topbar { flex-direction: column; align-items: flex-start; }
+    .sheet-switch { width: 100%; }
+    .sheet-btn { flex: 1; text-align: center; padding: 7px 6px; font-size: 12px; }
+    .progress-dashboard { flex-direction: column; align-items: stretch; }
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    /* Eye-friendly, low-contrast warm neutral base */
+    --bg: #f2efe9;
+    --surface: #faf8f4;
+    --surface-2: #efeae1;
+    --surface-hover: #f5f1e9;
+    --border: #e3dcd1;
+    --border-strong: #d1c8ba;
+
+    /* Soft slate-charcoal typography (gentle contrast, zero harsh black) */
+    --text: #353d47;
+    --text-muted: #5c6673;
+    --text-soft: #7b8491;
+
+    /* Primary soft slate-teal accent */
+    --accent: #4c6f82;
+    --accent-soft: #e5eef2;
+
+    /* 4 Muted, Colourful, Eye-Friendly Category Palettes */
+    --cat-campus: #5a7ea6;
+    --cat-campus-bg: #eaf0f7;
+    --cat-campus-bd: #c7d8ea;
+    --cat-campus-tx: #385575;
+
+    --cat-sebi: #856ba3;
+    --cat-sebi-bg: #f1ecf7;
+    --cat-sebi-bd: #d7c9e6;
+    --cat-sebi-tx: #584273;
+
+    --cat-ai: #4e8d7b;
+    --cat-ai-bg: #e8f3ef;
+    --cat-ai-bd: #c0dfd5;
+    --cat-ai-tx: #2f6153;
+
+    --cat-fin: #c28152;
+    --cat-fin-bg: #f8eee5;
+    --cat-fin-bd: #e8ccb5;
+    --cat-fin-tx: #7e4e2c;
+
+    --rose-soft: #b8656b;
+    --rose-bg: #f8ecec;
+    --rose-bd: #e5c6c8;
+
+    --shadow: 0 2px 6px rgba(72, 62, 48, 0.06);
+  }
+
+  :root[data-theme="light"] html,
+  :root[data-theme="light"] body {
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(133, 107, 163, 0.08), transparent 36%),
+      radial-gradient(circle at 92% 6%, rgba(78, 141, 123, 0.09), transparent 38%),
+      radial-gradient(circle at 50% 98%, rgba(194, 129, 82, 0.07), transparent 42%);
+  }
+
+  :root[data-theme="light"] .topbar-card {
+    background: linear-gradient(135deg, #eef2f7 0%, #f3f1f7 38%, #edf5f1 72%, #f8f0e8 100%);
+  }
+  :root[data-theme="light"] .sheet-switch {
+    background: rgba(239, 234, 225, 0.88);
+  }
+  :root[data-theme="light"] .sheet-btn:hover {
+    color: var(--text);
+    background: rgba(250, 248, 244, 0.55);
+  }
+  :root[data-theme="light"] .sheet-btn.active {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgba(72, 62, 48, 0.1);
+  }
+  :root[data-theme="light"] .btn-primary {
+    color: #faf8f4;
+  }
+  :root[data-theme="light"] .rm-chip:hover {
+    filter: brightness(0.97);
+  }
+  :root[data-theme="light"] .rm-chip.active {
+    color: #faf8f4;
+    box-shadow: 0 2px 5px rgba(72, 62, 48, 0.14);
+  }
+  :root[data-theme="light"] .rm-chip.active .chip-dot {
+    background: rgba(250, 248, 244, 0.9);
+  }
+  :root[data-theme="light"] .rm-badge {
+    background: rgba(53, 61, 71, 0.08);
+  }
+  :root[data-theme="light"] .rm-chip.active .rm-badge {
+    background: rgba(250, 248, 244, 0.22);
+  }
+  :root[data-theme="light"] .kaizen-banner {
+    background: linear-gradient(90deg, var(--cat-ai-bg) 0%, #f1f6ef 100%);
+  }
+  :root[data-theme="light"] .progress-dashboard {
+    background: linear-gradient(135deg, #f5f2eb 0%, #f0f4f5 55%, #f5f0f6 100%);
+  }
+  :root[data-theme="light"] .ring-track {
+    stroke: #e2dbd0;
+  }
+  :root[data-theme="light"] .rm-group-head:hover {
+    filter: brightness(0.98);
+  }
+  :root[data-theme="light"] .task-row {
+    border-bottom-color: #ede7dd;
+  }
+  :root[data-theme="light"] .task-row.done {
+    background: #f3f0ea;
+  }
+  :root[data-theme="light"] .ms-header-row {
+    background: linear-gradient(135deg, #f3eef7 0%, #edf4f1 100%);
+  }
+  :root[data-theme="light"] td {
+    border-bottom-color: #ede7dd;
+  }
+  :root[data-theme="light"] tbody tr:nth-child(even) {
+    background: rgba(239, 234, 225, 0.35);
+  }
+  :root[data-theme="light"] tr.ms-done td {
+    background: #eef4f0;
+  }
+  :root[data-theme="light"] .wk-jump:hover {
+    filter: brightness(0.95);
+  }
+  :root[data-theme="light"] .gantt-row {
+    border-bottom-color: #eee8de;
+  }
+  :root[data-theme="light"] .gantt-bar {
+    color: #faf8f4;
+  }
+  :root[data-theme="light"] .gantt-gate-line {
+    border-left-color: rgba(184, 101, 107, 0.55);
+  }
+  :root[data-theme="light"] .toast {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #faf8f4;
+    box-shadow: 0 6px 18px rgba(53, 61, 71, 0.18);
+  }
+
+  :root {
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-theme: 0.48s;
+    --t-ui: 0.24s;
+  }
+
+  /* Smooth cross-fade during theme switches (respects prefers-reduced-motion) */
+  html.theme-transitioning,
+  html.theme-transitioning body,
+  html.theme-transitioning .topbar-card,
+  html.theme-transitioning .card,
+  html.theme-transitioning .rm-group,
+  html.theme-transitioning .rm-group-head,
+  html.theme-transitioning .task-row,
+  html.theme-transitioning .progress-dashboard,
+  html.theme-transitioning .kaizen-banner,
+  html.theme-transitioning .ms-header-row,
+  html.theme-transitioning .table-wrap,
+  html.theme-transitioning th,
+  html.theme-transitioning td,
+  html.theme-transitioning .gantt-wrap,
+  html.theme-transitioning .gantt-detail,
+  html.theme-transitioning .macro-ring-card,
+  html.theme-transitioning .sheet-switch,
+  html.theme-transitioning .sheet-btn,
+  html.theme-transitioning .btn-ghost,
+  html.theme-transitioning .btn-primary,
+  html.theme-transitioning .rm-chip,
+  html.theme-transitioning .phase-pill,
+  html.theme-transitioning .week-select,
+  html.theme-transitioning .quick-add input,
+  html.theme-transitioning .quick-add select,
+  html.theme-transitioning .task-tag,
+  html.theme-transitioning .status-pill,
+  html.theme-transitioning .wk-jump,
+  html.theme-transitioning .toast {
+    transition:
+      background-color var(--t-theme) var(--ease-smooth),
+      background var(--t-theme) var(--ease-smooth),
+      border-color var(--t-theme) var(--ease-smooth),
+      color var(--t-theme) var(--ease-smooth),
+      box-shadow var(--t-theme) var(--ease-smooth) !important;
+  }
+
+  html.theme-transitioning .ring-progress,
+  html.theme-transitioning .ring-track,
+  html.theme-transitioning .ring-svg stop {
+    transition:
+      stroke var(--t-theme) var(--ease-smooth),
+      stop-color var(--t-theme) var(--ease-smooth) !important;
+  }
+
+  /* Gentle UI micro-transitions (slower, less snappy than 0.12s-0.16s) */
+  .sheet-btn { transition: all var(--t-ui) var(--ease-smooth); }
+  .btn-ghost, .btn-primary { transition: all var(--t-ui) var(--ease-smooth); }
+  .rm-chip { transition: all var(--t-ui) var(--ease-smooth); }
+  .phase-pill { transition: all var(--t-ui) var(--ease-smooth); }
+  .rm-group-head { transition: filter 0.24s var(--ease-smooth), background-color var(--t-theme) var(--ease-smooth); }
+  .task-row { transition: background-color 0.24s var(--ease-smooth), border-color var(--t-theme) var(--ease-smooth); }
+  .macro-ring-card { transition: all 0.26s var(--ease-smooth); }
+  .status-pill { transition: all 0.24s var(--ease-smooth); }
+  .gantt-row { transition: background-color 0.22s var(--ease-smooth); }
+  .gantt-bar { transition: opacity 0.24s var(--ease-smooth), filter 0.24s var(--ease-smooth); }
+
+  /* Smoother toast enter/exit with subtle vertical glide */
+  .toast {
+    transform: translateY(8px);
+    transition: opacity 0.34s var(--ease-smooth), transform 0.34s var(--ease-smooth), background-color var(--t-theme) var(--ease-smooth), color var(--t-theme) var(--ease-smooth);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Smooth SVG stop-color transitions when supported */
+  svg stop {
+    transition: stop-color var(--t-theme) var(--ease-smooth);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.theme-transitioning,
+    html.theme-transitioning *,
+    .sheet-btn, .btn-ghost, .btn-primary, .rm-chip, .phase-pill,
+    .rm-group-head, .task-row, .macro-ring-card, .status-pill,
+    .gantt-row, .gantt-bar, .toast, svg stop {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* Task Instruction Button */
+  .task-help-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all var(--t-ui) var(--ease-smooth);
+  }
+  .task-help-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+  .task-help-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Centered Instruction Modal */
+  .instr-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 13, 18, 0.58);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s var(--ease-smooth), visibility 0.28s var(--ease-smooth);
+  }
+  .instr-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .instr-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: min(82vh, 640px);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(10px) scale(0.985);
+    transition: transform 0.32s var(--ease-smooth), background-color var(--t-theme) var(--ease-smooth), border-color var(--t-theme) var(--ease-smooth);
+  }
+  .instr-backdrop.open .instr-modal {
+    transform: translateY(0) scale(1);
+  }
+  .instr-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .instr-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+  .instr-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .instr-close {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all var(--t-ui) var(--ease-smooth);
+  }
+  .instr-close:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .instr-body {
+    padding: 15px 17px;
+    overflow-y: auto;
+  }
+  .instr-objective {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+  }
+  .instr-section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+  }
+  .instr-summary {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.48;
+  }
+  .instr-resources {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .instr-res-list {
+    margin: 4px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .instr-steps {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .instr-steps li {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.48;
+  }
+  .instr-tip {
+    margin-top: 13px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--cat-ai-bg);
+    border: 1px solid var(--cat-ai-bd);
+    color: var(--cat-ai-tx);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .instr-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+
+  /* ==================== MOBILE-FIRST ERGONOMICS & iOS POLISH ==================== */
+  html, body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .app {
+    padding: calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  }
+  .mobile-dock {
+    display: none;
+  }
+  .storage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--cat-ai-bg);
+    border: 1px solid var(--cat-ai-bd);
+    color: var(--cat-ai-tx);
+  }
+  @media (max-width: 768px) {
+    .topbar {
+      padding: 12px;
+      gap: 10px;
+    }
+    .brand h1 { font-size: 16.5px; }
+    .sheet-switch { display: none; }
+    .util-bar {
+      width: 100%;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .util-bar::-webkit-scrollbar { display: none; }
+    .btn-ghost, .btn-primary {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .rm-grid {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .rm-grid::-webkit-scrollbar { display: none; }
+    .rm-chip {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .phase-pills {
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .phase-pills::-webkit-scrollbar { display: none; }
+    .phase-pill { flex-shrink: 0; min-height: 34px; display: inline-flex; align-items: center; }
+    .week-stepper { width: 100%; }
+    .week-select { flex: 1; min-height: 42px; font-size: 16px; }
+    .quick-add {
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quick-add input,
+    .quick-add select,
+    .quick-add button {
+      width: 100% !important;
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .task-row {
+      padding: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .task-cb {
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+    }
+    .task-text {
+      min-width: calc(100% - 36px);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .task-help-btn {
+      min-height: 32px;
+      padding: 4px 11px;
+      font-size: 12px;
+    }
+    .task-effort {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .macro-ring-card {
+      width: 100%;
+      justify-content: flex-start;
+    }
+    .instr-backdrop {
+      align-items: flex-end;
+      padding: 0;
+    }
+    .instr-modal {
+      max-width: 100%;
+      max-height: 88dvh;
+      border-radius: 18px 18px 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .instr-close {
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+    }
+    .mobile-dock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      padding: 8px calc(10px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+      background: rgba(22, 25, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-strong);
+    }
+    :root[data-theme="light"] .mobile-dock {
+      background: rgba(250, 248, 244, 0.95);
+    }
+    .dock-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .dock-btn.active {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--cat-campus-tx);
+    }
+    .toast {
+      bottom: calc(74px + env(safe-area-inset-bottom));
+      left: 12px;
+      right: 12px;
+      text-align: center;
+    }
+  }
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Soft Colourful Top Header -->
+  <div class="topbar-card">
+    <div class="accent-ribbon"></div>
+    <div class="topbar">
+      <div class="brand">
+        <h1>Kaizen Master Dashboard · 2027–2038</h1>
+        <div class="sub" style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;"><span>Starts Fri 1 Jan 2027 · 21 Roadmaps · 75 Weeks · 29 Gates</span><span class="storage-pill" id="storageStatus">● Local + IDB Sync</span></div>
+      </div>
+
+      <div class="sheet-switch" role="tablist">
+        <button class="sheet-btn active" id="tab-tasks" onclick="setSheet('tasks')">Weekly Kaizen Tasks</button>
+        <button class="sheet-btn" id="tab-milestones" onclick="setSheet('milestones')">Milestones & Cutoffs</button>
+        <button class="sheet-btn" id="tab-gantt" onclick="setSheet('gantt')">Roadmap Gantt</button>
+      </div>
+
+      <div class="util-bar">
+        <button class="btn-ghost" id="themeToggleBtn" onclick="toggleTheme()" title="Switch between Dark and Light mode">☀ Light Mode</button>
+        <button class="btn-ghost" onclick="exportCSV()" title="Export active tasks or milestones to CSV">Export CSV</button>
+        <button class="btn-ghost" onclick="exportBackup()" title="Download JSON backup of all progress">Backup JSON</button>
+        <button class="btn-ghost" onclick="document.getElementById('importFile').click()" title="Restore progress from JSON backup">Restore</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent All-21-Roadmaps Toggle Filter Strip -->
+  <div class="card" id="roadmapFilterCard">
+    <div class="filter-header">
+      <div class="filter-title" id="filterStripTitle">All 21 Roadmaps Filter (13 Campus Active · 8 Post-Campus 2028–2038)</div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn-ghost" id="resetFilterBtn" onclick="selectRoadmap(0)" style="padding:3px 9px; font-size:11px;">Show All</button>
+        <button class="btn-ghost" id="toggleFilterBtn" onclick="toggleFilters()" style="padding:3px 9px; font-size:11px;">Hide Filters</button>
+      </div>
+    </div>
+    <div class="rm-grid" id="rmFilterGrid"></div>
+  </div>
+
+  <!-- ==================== SHEET 1: WEEKLY KAIZEN TASKS ==================== -->
+  <div id="sheet-tasks">
+    <div class="card">
+      <div class="week-nav">
+        <div class="week-stepper">
+          <button class="btn-ghost" onclick="stepWeek(-1)">← Prev</button>
+          <select class="week-select" id="weekSelect" onchange="setWeek(parseInt(this.value,10))"></select>
+          <button class="btn-ghost" onclick="stepWeek(1)">Next →</button>
+        </div>
+        <div class="phase-pills" id="phasePills"></div>
+      </div>
+
+      <div class="kaizen-banner" id="kaizenBanner"></div>
+
+      <!-- Dynamic Circular Progress Module -->
+      <div class="progress-dashboard">
+        <div class="ring-cluster">
+          <div class="ring-box" aria-label="Weekly task completion progress">
+            <svg class="ring-svg" viewBox="0 0 100 100">
+              <defs>
+                <linearGradient id="weeklyRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7da2cc" />
+                  <stop offset="52%" stop-color="#6eb29f" />
+                  <stop offset="100%" stop-color="#d4986c" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="50" cy="50" r="41" stroke-width="9"></circle>
+              <circle class="ring-progress" id="weekRingCircle" cx="50" cy="50" r="41" stroke-width="9"
+                stroke="url(#weeklyRingGrad)" stroke-dasharray="257.61" stroke-dashoffset="257.61"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="weekRingPct">0%</span>
+              <span class="ring-sub" id="weekRingFrac">0/0</span>
+            </div>
+          </div>
+
+          <div class="ring-info">
+            <div class="ring-title" id="weekProgressLabel">0 of 0 micro-tasks completed</div>
+            <div class="ring-meta" id="weekTimeLabel">~0.0 hrs budgeted</div>
+            <div class="cat-breakdown" id="weekCatBreakdown"></div>
+          </div>
+        </div>
+
+        <!-- Secondary Dynamic Circular Progress Ring: 29 Cutoff Gates -->
+        <div class="macro-ring-card" onclick="setSheet('milestones')" title="Click to open Milestones & Cutoffs">
+          <div class="ring-box mini">
+            <svg class="ring-svg" viewBox="0 0 80 80">
+              <defs>
+                <linearGradient id="gatesRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a98ec8" />
+                  <stop offset="100%" stop-color="#6eb29f" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="40" cy="40" r="32" stroke-width="7"></circle>
+              <circle class="ring-progress" id="macroGatesCircle" cx="40" cy="40" r="32" stroke-width="7"
+                stroke="url(#gatesRingGrad)" stroke-dasharray="201.06" stroke-dashoffset="201.06"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="macroGatesPct">0%</span>
+              <span class="ring-sub" id="macroGatesFrac">0/29</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--text);">Cutoff Gates</div>
+            <div style="font-size:11px; color:var(--text-muted);">2027–2038 Master</div>
+            <div style="font-size:11px; color:var(--cat-sebi-tx); font-weight:600; margin-top:2px;">Open Sheet 2 →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Add Custom Micro-Task -->
+      <div class="quick-add">
+        <select id="customRmSelect"></select>
+        <input type="text" id="customTagInput" placeholder="Tag (e.g. RMD, Ch 4)" style="width:125px; flex:none;" />
+        <input type="text" id="customTitleInput" placeholder="Add your own small task to this week (e.g., Read RMD Case 2)..." />
+        <input type="text" id="customEffortInput" placeholder="15m" value="15m" style="width:65px; flex:none;" />
+        <button class="btn-primary" onclick="addCustomTask()">+ Add Task</button>
+      </div>
+    </div>
+
+    <div id="taskGroupsContainer"></div>
+  </div>
+
+  <!-- ==================== SHEET 2: MILESTONES & CUTOFFS ==================== -->
+  <div id="sheet-milestones" class="hidden">
+    <div class="card">
+      <div class="ms-header-row">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="ring-box mini">
+            <svg class="ring-svg" viewBox="0 0 80 80">
+              <defs>
+                <linearGradient id="msRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a98ec8" />
+                  <stop offset="100%" stop-color="#6eb29f" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="40" cy="40" r="32" stroke-width="7"></circle>
+              <circle class="ring-progress" id="msRingCircle" cx="40" cy="40" r="32" stroke-width="7"
+                stroke="url(#msRingGrad)" stroke-dasharray="201.06" stroke-dashoffset="201.06"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="msRingPct">0%</span>
+              <span class="ring-sub" id="msRingFrac">0/29</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:14.5px; font-weight:700; color:var(--text);" id="msCounter">0 / 29 Gates Cleared</div>
+            <div style="font-size:12px; color:var(--text-muted);" id="msSubLabel">Hard pass & verification gates across 2027–2038</div>
+          </div>
+        </div>
+
+        <div class="ms-controls">
+          <select class="week-select" id="msPhaseFilter" onchange="renderMilestones()" style="font-size:12.5px; padding:5px 9px;">
+            <option value="All">All Phases (2027–2038)</option>
+            <option value="Campus (2027–May 2028)">Campus (2027–May 2028)</option>
+            <option value="Runway (Jun 2028–Jun 2030)">Runway (Jun 2028–Jun 2030)</option>
+            <option value="Full-Time & Corp (2030–2032)">Full-Time & Corp (2030–2032)</option>
+            <option value="Institutional (2033–2038)">Institutional (2033–2038)</option>
+          </select>
+          <select class="week-select" id="msStatusFilter" onchange="renderMilestones()" style="font-size:12.5px; padding:5px 9px;">
+            <option value="All">Status: All</option>
+            <option value="Pending">Pending Only</option>
+            <option value="Completed">Completed Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cutoff Date</th>
+              <th>Week / Stage</th>
+              <th>Roadmap</th>
+              <th>Key Milestone</th>
+              <th>Hard Pass / Verification Gate</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="msTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET 3: ROADMAP GANTT ==================== -->
+  <div id="sheet-gantt" class="hidden">
+    <div class="card">
+      <div class="gantt-controls">
+        <div class="sheet-switch">
+          <button class="sheet-btn active" id="gantt-btn-master" onclick="setGanttRange('master')">12-Year Master (2027–2038)</button>
+          <button class="sheet-btn" id="gantt-btn-campus" onclick="setGanttRange('campus')">Campus Zoom (Jan 2027–Jun 2028)</button>
+        </div>
+        <div class="phase-pills" id="ganttCatPills"></div>
+      </div>
+
+      <div class="gantt-wrap">
+        <div class="gantt-inner" id="ganttChartArea"></div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="cat-dot" style="background:var(--cat-campus)"></span>Campus & Career</span>
+        <span class="legend-item"><span class="cat-dot" style="background:var(--cat-sebi)"></span>SEBI & Certifications</span>
+        <span class="legend-item"><span class="cat-dot" style="background:var(--cat-ai)"></span>AI, Content & Growth</span>
+        <span class="legend-item"><span class="cat-dot" style="background:var(--cat-fin)"></span>Finance & Wellness</span>
+        <span class="legend-item"><span style="border-left:2px dashed var(--rose-soft); height:12px; display:inline-block;"></span>Hard Milestone Gate (hover tag)</span>
+      </div>
+
+      <div class="gantt-detail" id="ganttDetailBox"></div>
+    </div>
+  </div>
+
+
+  <nav class="mobile-dock" aria-label="Primary views">
+    <button type="button" class="dock-btn active" id="dock-tasks" onclick="setSheet('tasks')"><span>Tasks</span></button>
+    <button type="button" class="dock-btn" id="dock-milestones" onclick="setSheet('milestones')"><span>Gates</span></button>
+    <button type="button" class="dock-btn" id="dock-gantt" onclick="setSheet('gantt')"><span>Gantt</span></button>
+  </nav>
+</div>
+
+
+<div class="instr-backdrop" id="instrBackdrop" role="dialog" aria-modal="true" aria-labelledby="instrTitle" onclick="handleBackdropClick(event)">
+  <div class="instr-modal" id="instrModal">
+    <div class="instr-head">
+      <div>
+        <div class="instr-badges" id="instrBadges"></div>
+        <h2 class="instr-title" id="instrTitle">Task Instructions</h2>
+      </div>
+      <button class="instr-close" id="instrCloseBtn" type="button" aria-label="Close instructions" onclick="closeInstructionModal()">×</button>
+    </div>
+    <div class="instr-body">
+      <div class="instr-objective">
+        <div class="instr-section-label">Core Objective</div>
+        <p class="instr-summary" id="instrSummary"></p>
+      </div>
+      <div class="instr-section-label">Granular Step-by-Step Execution</div>
+      <ol class="instr-steps" id="instrSteps"></ol>
+      <div class="instr-resources" id="instrResourcesWrap">
+        <div class="instr-section-label">Resources to Refer</div>
+        <ul class="instr-res-list" id="instrResources"></ul>
+      </div>
+      <div class="instr-tip" id="instrTip"></div>
+    </div>
+    <div class="instr-foot">
+      <span style="font-size:11.5px; color:var(--text-soft);">Press Esc or click outside to close</span>
+      <div style="display:flex; gap:7px;">
+        <button class="btn-ghost" type="button" id="instrToggleDoneBtn" onclick="toggleTaskFromModal()">Mark Done</button>
+        <button class="btn-primary" type="button" onclick="closeInstructionModal()">Got it</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== EMBEDDED MASTER DATA ====================
+const WEEKS_META = [{"w": 1, "start": "01 Jan 2027", "end": "03 Jan 2027", "isoStart": "2027-01-01", "isoEnd": "2027-01-03", "phase": 1}, {"w": 2, "start": "04 Jan 2027", "end": "10 Jan 2027", "isoStart": "2027-01-04", "isoEnd": "2027-01-10", "phase": 1}, {"w": 3, "start": "11 Jan 2027", "end": "17 Jan 2027", "isoStart": "2027-01-11", "isoEnd": "2027-01-17", "phase": 1}, {"w": 4, "start": "18 Jan 2027", "end": "24 Jan 2027", "isoStart": "2027-01-18", "isoEnd": "2027-01-24", "phase": 1}, {"w": 5, "start": "25 Jan 2027", "end": "31 Jan 2027", "isoStart": "2027-01-25", "isoEnd": "2027-01-31", "phase": 1}, {"w": 6, "start": "01 Feb 2027", "end": "07 Feb 2027", "isoStart": "2027-02-01", "isoEnd": "2027-02-07", "phase": 1}, {"w": 7, "start": "08 Feb 2027", "end": "14 Feb 2027", "isoStart": "2027-02-08", "isoEnd": "2027-02-14", "phase": 1}, {"w": 8, "start": "15 Feb 2027", "end": "21 Feb 2027", "isoStart": "2027-02-15", "isoEnd": "2027-02-21", "phase": 1}, {"w": 9, "start": "22 Feb 2027", "end": "28 Feb 2027", "isoStart": "2027-02-22", "isoEnd": "2027-02-28", "phase": 1}, {"w": 10, "start": "01 Mar 2027", "end": "07 Mar 2027", "isoStart": "2027-03-01", "isoEnd": "2027-03-07", "phase": 1}, {"w": 11, "start": "08 Mar 2027", "end": "14 Mar 2027", "isoStart": "2027-03-08", "isoEnd": "2027-03-14", "phase": 1}, {"w": 12, "start": "15 Mar 2027", "end": "21 Mar 2027", "isoStart": "2027-03-15", "isoEnd": "2027-03-21", "phase": 1}, {"w": 13, "start": "22 Mar 2027", "end": "28 Mar 2027", "isoStart": "2027-03-22", "isoEnd": "2027-03-28", "phase": 1}, {"w": 14, "start": "29 Mar 2027", "end": "04 Apr 2027", "isoStart": "2027-03-29", "isoEnd": "2027-04-04", "phase": 2}, {"w": 15, "start": "05 Apr 2027", "end": "11 Apr 2027", "isoStart": "2027-04-05", "isoEnd": "2027-04-11", "phase": 2}, {"w": 16, "start": "12 Apr 2027", "end": "18 Apr 2027", "isoStart": "2027-04-12", "isoEnd": "2027-04-18", "phase": 2}, {"w": 17, "start": "19 Apr 2027", "end": "25 Apr 2027", "isoStart": "2027-04-19", "isoEnd": "2027-04-25", "phase": 2}, {"w": 18, "start": "26 Apr 2027", "end": "02 May 2027", "isoStart": "2027-04-26", "isoEnd": "2027-05-02", "phase": 2}, {"w": 19, "start": "03 May 2027", "end": "09 May 2027", "isoStart": "2027-05-03", "isoEnd": "2027-05-09", "phase": 2}, {"w": 20, "start": "10 May 2027", "end": "16 May 2027", "isoStart": "2027-05-10", "isoEnd": "2027-05-16", "phase": 2}, {"w": 21, "start": "17 May 2027", "end": "23 May 2027", "isoStart": "2027-05-17", "isoEnd": "2027-05-23", "phase": 2}, {"w": 22, "start": "24 May 2027", "end": "30 May 2027", "isoStart": "2027-05-24", "isoEnd": "2027-05-30", "phase": 2}, {"w": 23, "start": "31 May 2027", "end": "06 Jun 2027", "isoStart": "2027-05-31", "isoEnd": "2027-06-06", "phase": 2}, {"w": 24, "start": "07 Jun 2027", "end": "13 Jun 2027", "isoStart": "2027-06-07", "isoEnd": "2027-06-13", "phase": 2}, {"w": 25, "start": "14 Jun 2027", "end": "20 Jun 2027", "isoStart": "2027-06-14", "isoEnd": "2027-06-20", "phase": 2}, {"w": 26, "start": "21 Jun 2027", "end": "27 Jun 2027", "isoStart": "2027-06-21", "isoEnd": "2027-06-27", "phase": 2}, {"w": 27, "start": "28 Jun 2027", "end": "04 Jul 2027", "isoStart": "2027-06-28", "isoEnd": "2027-07-04", "phase": 3}, {"w": 28, "start": "05 Jul 2027", "end": "11 Jul 2027", "isoStart": "2027-07-05", "isoEnd": "2027-07-11", "phase": 3}, {"w": 29, "start": "12 Jul 2027", "end": "18 Jul 2027", "isoStart": "2027-07-12", "isoEnd": "2027-07-18", "phase": 3}, {"w": 30, "start": "19 Jul 2027", "end": "25 Jul 2027", "isoStart": "2027-07-19", "isoEnd": "2027-07-25", "phase": 3}, {"w": 31, "start": "26 Jul 2027", "end": "01 Aug 2027", "isoStart": "2027-07-26", "isoEnd": "2027-08-01", "phase": 3}, {"w": 32, "start": "02 Aug 2027", "end": "08 Aug 2027", "isoStart": "2027-08-02", "isoEnd": "2027-08-08", "phase": 3}, {"w": 33, "start": "09 Aug 2027", "end": "15 Aug 2027", "isoStart": "2027-08-09", "isoEnd": "2027-08-15", "phase": 3}, {"w": 34, "start": "16 Aug 2027", "end": "22 Aug 2027", "isoStart": "2027-08-16", "isoEnd": "2027-08-22", "phase": 3}, {"w": 35, "start": "23 Aug 2027", "end": "29 Aug 2027", "isoStart": "2027-08-23", "isoEnd": "2027-08-29", "phase": 3}, {"w": 36, "start": "30 Aug 2027", "end": "05 Sep 2027", "isoStart": "2027-08-30", "isoEnd": "2027-09-05", "phase": 3}, {"w": 37, "start": "06 Sep 2027", "end": "12 Sep 2027", "isoStart": "2027-09-06", "isoEnd": "2027-09-12", "phase": 3}, {"w": 38, "start": "13 Sep 2027", "end": "19 Sep 2027", "isoStart": "2027-09-13", "isoEnd": "2027-09-19", "phase": 3}, {"w": 39, "start": "20 Sep 2027", "end": "26 Sep 2027", "isoStart": "2027-09-20", "isoEnd": "2027-09-26", "phase": 3}, {"w": 40, "start": "27 Sep 2027", "end": "03 Oct 2027", "isoStart": "2027-09-27", "isoEnd": "2027-10-03", "phase": 4}, {"w": 41, "start": "04 Oct 2027", "end": "10 Oct 2027", "isoStart": "2027-10-04", "isoEnd": "2027-10-10", "phase": 4}, {"w": 42, "start": "11 Oct 2027", "end": "17 Oct 2027", "isoStart": "2027-10-11", "isoEnd": "2027-10-17", "phase": 4}, {"w": 43, "start": "18 Oct 2027", "end": "24 Oct 2027", "isoStart": "2027-10-18", "isoEnd": "2027-10-24", "phase": 4}, {"w": 44, "start": "25 Oct 2027", "end": "31 Oct 2027", "isoStart": "2027-10-25", "isoEnd": "2027-10-31", "phase": 4}, {"w": 45, "start": "01 Nov 2027", "end": "07 Nov 2027", "isoStart": "2027-11-01", "isoEnd": "2027-11-07", "phase": 4}, {"w": 46, "start": "08 Nov 2027", "end": "14 Nov 2027", "isoStart": "2027-11-08", "isoEnd": "2027-11-14", "phase": 4}, {"w": 47, "start": "15 Nov 2027", "end": "21 Nov 2027", "isoStart": "2027-11-15", "isoEnd": "2027-11-21", "phase": 4}, {"w": 48, "start": "22 Nov 2027", "end": "28 Nov 2027", "isoStart": "2027-11-22", "isoEnd": "2027-11-28", "phase": 4}, {"w": 49, "start": "29 Nov 2027", "end": "05 Dec 2027", "isoStart": "2027-11-29", "isoEnd": "2027-12-05", "phase": 4}, {"w": 50, "start": "06 Dec 2027", "end": "12 Dec 2027", "isoStart": "2027-12-06", "isoEnd": "2027-12-12", "phase": 4}, {"w": 51, "start": "13 Dec 2027", "end": "19 Dec 2027", "isoStart": "2027-12-13", "isoEnd": "2027-12-19", "phase": 4}, {"w": 52, "start": "20 Dec 2027", "end": "26 Dec 2027", "isoStart": "2027-12-20", "isoEnd": "2027-12-26", "phase": 4}, {"w": 53, "start": "27 Dec 2027", "end": "02 Jan 2028", "isoStart": "2027-12-27", "isoEnd": "2028-01-02", "phase": 5}, {"w": 54, "start": "03 Jan 2028", "end": "09 Jan 2028", "isoStart": "2028-01-03", "isoEnd": "2028-01-09", "phase": 5}, {"w": 55, "start": "10 Jan 2028", "end": "16 Jan 2028", "isoStart": "2028-01-10", "isoEnd": "2028-01-16", "phase": 5}, {"w": 56, "start": "17 Jan 2028", "end": "23 Jan 2028", "isoStart": "2028-01-17", "isoEnd": "2028-01-23", "phase": 5}, {"w": 57, "start": "24 Jan 2028", "end": "30 Jan 2028", "isoStart": "2028-01-24", "isoEnd": "2028-01-30", "phase": 5}, {"w": 58, "start": "31 Jan 2028", "end": "06 Feb 2028", "isoStart": "2028-01-31", "isoEnd": "2028-02-06", "phase": 5}, {"w": 59, "start": "07 Feb 2028", "end": "13 Feb 2028", "isoStart": "2028-02-07", "isoEnd": "2028-02-13", "phase": 5}, {"w": 60, "start": "14 Feb 2028", "end": "20 Feb 2028", "isoStart": "2028-02-14", "isoEnd": "2028-02-20", "phase": 5}, {"w": 61, "start": "21 Feb 2028", "end": "27 Feb 2028", "isoStart": "2028-02-21", "isoEnd": "2028-02-27", "phase": 5}, {"w": 62, "start": "28 Feb 2028", "end": "05 Mar 2028", "isoStart": "2028-02-28", "isoEnd": "2028-03-05", "phase": 5}, {"w": 63, "start": "06 Mar 2028", "end": "12 Mar 2028", "isoStart": "2028-03-06", "isoEnd": "2028-03-12", "phase": 5}, {"w": 64, "start": "13 Mar 2028", "end": "19 Mar 2028", "isoStart": "2028-03-13", "isoEnd": "2028-03-19", "phase": 5}, {"w": 65, "start": "20 Mar 2028", "end": "26 Mar 2028", "isoStart": "2028-03-20", "isoEnd": "2028-03-26", "phase": 5}, {"w": 66, "start": "27 Mar 2028", "end": "02 Apr 2028", "isoStart": "2028-03-27", "isoEnd": "2028-04-02", "phase": 5}, {"w": 67, "start": "03 Apr 2028", "end": "09 Apr 2028", "isoStart": "2028-04-03", "isoEnd": "2028-04-09", "phase": 5}, {"w": 68, "start": "10 Apr 2028", "end": "16 Apr 2028", "isoStart": "2028-04-10", "isoEnd": "2028-04-16", "phase": 5}, {"w": 69, "start": "17 Apr 2028", "end": "23 Apr 2028", "isoStart": "2028-04-17", "isoEnd": "2028-04-23", "phase": 5}, {"w": 70, "start": "24 Apr 2028", "end": "30 Apr 2028", "isoStart": "2028-04-24", "isoEnd": "2028-04-30", "phase": 5}, {"w": 71, "start": "01 May 2028", "end": "07 May 2028", "isoStart": "2028-05-01", "isoEnd": "2028-05-07", "phase": 5}, {"w": 72, "start": "08 May 2028", "end": "14 May 2028", "isoStart": "2028-05-08", "isoEnd": "2028-05-14", "phase": 5}, {"w": 73, "start": "15 May 2028", "end": "21 May 2028", "isoStart": "2028-05-15", "isoEnd": "2028-05-21", "phase": 5}, {"w": 74, "start": "22 May 2028", "end": "28 May 2028", "isoStart": "2028-05-22", "isoEnd": "2028-05-28", "phase": 5}, {"w": 75, "start": "29 May 2028", "end": "31 May 2028", "isoStart": "2028-05-29", "isoEnd": "2028-05-31", "phase": 5}];
+const ROADMAPS = [{"id": 1, "code": "01", "short": "MBA Academics", "name": "1. MBA \u2014 IIM Trichy PGPM (Subject-Wise)", "cat": "Campus & Career", "active": true, "start": "2027-01", "end": "2028-05", "tf": "Jan 2027 \u2013 May 2028", "details": "Subject-wise CP-first execution across Term III (RMD, LAB, IEP + Core), Summer Internship (Apr\u2013Jun 2027), and Terms IV\u2013VI (FSA/Valuation, Derivatives, Supply Chain, Strategy, Portfolio Mgmt, Consulting, Business AI, Alts/PE-VC)."}, {"id": 2, "code": "02", "short": "Internships & NOC", "name": "2. Summer Internship, Placements & NOC Vetting", "cat": "Campus & Career", "active": true, "start": "2027-01", "end": "2028-05", "tf": "Jan 2027 \u2013 May 2028", "details": "Apr\u2013Jun 2027 Summer Internship (stipend ring-fences \u20b91.17L RA FD + setup) and final placements targeting a \u20b919 LPA fixed non-securities offer with pre-offer written Employer NOC vetting."}, {"id": 3, "code": "03", "short": "Corporate Job \u20b919L", "name": "3. Non-Securities Corporate Job (Runway Builder)", "cat": "Campus & Career", "active": false, "start": "2028-06", "end": "2030-06", "tf": "Jun 2028 \u2013 Jun 2030", "badge": "2028+", "details": "\u20b919 LPA fixed non-securities role (+10%/yr hikes). Covers \u20b91.25L/mo Mumbai living budget (+10%/yr) and accumulates \u20b934L\u2013\u20b952L (18\u201328 mo) liquid runway. Includes clean Plan B (18-mo waitlist mode) if NOC is refused."}, {"id": 4, "code": "04", "short": "Micro-Hustle #2", "name": "4. Micro-Hustle #2 \u2014 Excel/KPI & No-Code AI", "cat": "Campus & Career", "active": true, "start": "2027-01", "end": "2030-06", "tf": "Mid-Jan 2027 \u2013 Jun 2030", "details": "Productized Excel/Power Query KPI dashboards & n8n/AI automation in your own legal name with mandatory 10-pt non-SEBI invoice disclaimer. Scales \u20b95k -> \u20b930k\u2013\u20b950k/mo under 7 hrs/wk; winds down cleanly at Full-Time RA exit."}, {"id": 5, "code": "05", "short": "NISM-XV (RA)", "name": "5. NISM-Series-XV Certification (Research Analyst)", "cat": "SEBI & Certifications", "active": true, "start": "2027-01", "end": "2027-06", "tf": "Q1 \u2013 Q2 2027 (CPE: 2030)", "details": "Mandatory prerequisite for SEBI Part-Time RA registration. Hard cutoff: clear by 23 May 2027 after hitting at least 80% on 3 timed mocks. 3-year CPE renewal scheduled by May 2030."}, {"id": 6, "code": "06", "short": "NISM-X-A & X-B", "name": "6. NISM-Series-X-A & X-B (Investment Adviser L1 & L2)", "cat": "SEBI & Certifications", "active": true, "start": "2027-07", "end": "2028-03", "tf": "Q3 2027 \u2013 Q1 2028 (CPE: 2031)", "details": "Sequenced directly after NISM-XV: clear X-A by 19 Sep 2027 and X-B by 20 Feb 2028 (at least 80% mock cutoff). Unlocks SEBI RIA advisory experience needed for future PMS Principal Officer eligibility."}, {"id": 7, "code": "07", "short": "Lagged Blog & List", "name": "7. 30-Day-Lagged Educational Blog & Waitlist Funnel", "cat": "AI, Content & Growth", "active": true, "start": "2027-01", "end": "2038-12", "tf": "2027 \u2013 Ongoing", "details": "Strictly at least 30-day-lagged forensic case studies (per SEBI May 8, 2026 circular; zero live or shadow tips). Builds 400+ salaried waitlist readers by Dec 2027 and 1,200\u20132,000+ before Full-Time RA exit."}, {"id": 8, "code": "08", "short": "Agentic AI & Reg 25", "name": "8. Agentic AI, Python/RAG & Reg 25 Compliance Stack", "cat": "AI, Content & Growth", "active": true, "start": "2027-01", "end": "2038-12", "tf": "Jan 2027 \u2013 2038 (Build: 2027\u2013May 2028)", "details": "Campus technical build: Python/pandas -> zero-retention LLM APIs (Reg 24(7) safe) -> NSE/BSE filing scraper & RAG -> automated KYC/MITC + tamper-evident 5-yr Reg 25 archive. Compresses Phase 1 side work under 18 hrs/wk."}, {"id": 9, "code": "09", "short": "Part-Time RA & Eq", "name": "9. Equity Mastery & SEBI Part-Time RA (<=75 Clients)", "cat": "SEBI & Certifications", "active": true, "start": "2027-01", "end": "2030-06", "tf": "Jan 2027 \u2013 Jun 2030", "details": "Q1\u2013Q3 2027: 3-statement, DCF & Beneish M-Score forensic mastery. Oct 2027: BSE RAASB Part-Time RA filing (\u20b91L lien FD, @valid .ra UPI). Feb 2028: Activate INH + PaRRVA; scale up to 75 salaried annual clients @ \u20b91.5k\u2013\u20b92k/mo + GST."}, {"id": 10, "code": "10", "short": "Full-Time RA", "name": "10. SEBI Full-Time Individual RA (112\u2013300+ Clients)", "cat": "SEBI & Certifications", "active": false, "start": "2030-07", "end": "2032-12", "tf": "Jul 2030 \u2013 Dec 2032", "badge": "2030+", "details": "Resign corporate job & Micro-Hustle #2 at 18\u201324 mo liquid buffer. Break-even at 112 active subs @ \u20b92k/mo + GST (\u20b926.77L gross; stays inside \u20b91L deposit slab). Scale past 150\u2013300+ subs before corporatizing."}, {"id": 11, "code": "11", "short": "SEBI RIA Track", "name": "11. SEBI Registered Investment Adviser (RIA Track)", "cat": "SEBI & Certifications", "active": false, "start": "2029-01", "end": "2032-12", "tf": "2029 \u2013 2032", "badge": "2029+", "details": "Active advisory track building mandatory 2+ years of direct investment advisory experience required for PMS Principal Officer eligibility and unlocking HNI AUA fee tiers."}, {"id": 12, "code": "12", "short": "Corporate RA PvtLtd", "name": "12. Corporate RA / Advisory Entity (Pvt Ltd & Team)", "cat": "SEBI & Certifications", "active": false, "start": "2031-07", "end": "2032-12", "tf": "Mid-2031 \u2013 Dec 2032", "badge": "2031+", "details": "Convert to Pvt Ltd only once gross revenue cleanly clears \u20b940L\u2013\u20b965L+ (~168 subs break-even @ \u20b92k/mo). Onboard dedicated Compliance Officer and core research/ops hires."}, {"id": 13, "code": "13", "short": "SEBI PMS", "name": "13. SEBI Portfolio Management Services (PMS) + XXI-B", "cat": "SEBI & Certifications", "active": false, "start": "2033-01", "end": "2034-12", "tf": "2033 \u2013 2034", "badge": "2033+", "details": "SEBI (PM) Regulations 2026: \u20b95 Cr minimum net worth (10% = \u20b950L liquid), \u20b950L minimum client ticket, NISM-Series-XXI-B, 5-yr experience including 2+ yrs direct advisory/PM."}, {"id": 14, "code": "14", "short": "Cat III AIF", "name": "14. SEBI Category III AIF + NISM-XIX-C/E", "cat": "SEBI & Certifications", "active": false, "start": "2035-01", "end": "2036-12", "tf": "2035 \u2013 2036", "badge": "2035+", "details": "\u20b920 Cr minimum scheme corpus, \u20b91 Cr minimum investor ticket, mandatory custodian, NISM-XIX-C/E certification, and 5% cash sponsor continuing interest (\u20b91 Cr cash on \u20b920 Cr first close)."}, {"id": 15, "code": "15", "short": "Mutual Fund AMC", "name": "15. SEBI Mutual Fund AMC (Route 1 / Route 2 / MF Lite)", "cat": "SEBI & Certifications", "active": false, "start": "2037-01", "end": "2038-12", "tf": "2037 \u2013 2038", "badge": "2037+", "details": "SEBI (MF) Regulations 2026: Route 1 (\u20b950 Cr net worth, 5-yr \u20b910 Cr avg net profit), Route 2 (\u20b9150 Cr net worth), or MF Lite passive (\u20b935 Cr\u2013\u20b975 Cr) with PE/strategic co-sponsor."}, {"id": 16, "code": "16", "short": "Capital & Sponsors", "name": "16. Capital Raising, HNI Network & Co-Sponsors", "cat": "AI, Content & Growth", "active": false, "start": "2031-01", "end": "2038-12", "tf": "2031 \u2013 2038", "badge": "2031+", "details": "Build HNI, family-office, and strategic PE co-sponsor partnerships backed by 3\u20135 yr PaRRVA track record to co-fund \u20b95 Cr PMS, \u20b920 Cr AIF, and \u20b935\u2013\u20b9150 Cr AMC net-worth bars."}, {"id": 17, "code": "17", "short": "Legal & Governance", "name": "17. Legal, Compliance Audits, PaRRVA & Governance", "cat": "AI, Content & Growth", "active": true, "start": "2027-01", "end": "2038-12", "tf": "2027 \u2013 2038", "details": "SEBI (RA) 2014 & Feb/May 2026 circulars mastery, Reg 16 blackouts, Reg 19(vii)/24(7) AI governance, UPSI restricted-list firewall, Annual CA/CS Compliance Audits (every Apr\u2013Sep from 2028)."}, {"id": 18, "code": "18", "short": "Client Acq & Brand", "name": "18. Client Acquisition, Brand & Distribution", "cat": "AI, Content & Growth", "active": true, "start": "2027-01", "end": "2038-12", "tf": "2027 \u2013 2038", "details": "Target salaried 24\u201338 investors (\u20b95L\u2013\u20b930L portfolios) on quarterly/annual plans (\u20b920k\u2013\u20b924k/yr + GST) rather than high-churn students; expand later into HNI IA retainers & institutional distribution."}, {"id": 19, "code": "19", "short": "Finance, Loan & Move", "name": "19. Personal Finance, 15-Yr Loan, Insurance & Move-In", "cat": "Finance & Wellness", "active": true, "start": "2027-01", "end": "2038-12", "tf": "2027 \u2013 2044 (Chart to 2038)", "details": "Campus expense & 6.75% SI tracking, standalone Term + \u20b910L\u2013\u20b915L Health insurance (Q1 2027), Powai/Chandivali 1 BHK (\u20b960k) + VW Virtus move (May 2028), \u20b91.25L base (+10%/yr), \u20b921,353 15-yr EMI (Jun 2029\u20132044)."}, {"id": 20, "code": "20", "short": "Kaizen Fitness", "name": "20. Kaizen Fitness (Jog+Cricket -> Jun 2028 Diet+Gym)", "cat": "Finance & Wellness", "active": true, "start": "2027-01", "end": "2038-12", "tf": "2027 \u2013 Ongoing", "details": "Slow Kaizen ramp: 2x 15-min easy morning jogs + Cricket on non-jog days (zero diet until Jun 2028) -> 20\u201330m jogs + bodyweight -> beginner gym bridge (early 2028) -> Mumbai Kitchen Diet & Gym unlock Jun 2028."}, {"id": 21, "code": "21", "short": "Sleep & Recovery", "name": "21. Sleep, Recovery & Married Life Reset", "cat": "Finance & Wellness", "active": true, "start": "2027-01", "end": "2038-12", "tf": "2027 \u2013 Ongoing", "details": "Protected 7 hrs/day sleep baseline, Sunday zero-screen reset, and protected post-2029 newly married life buffer to prevent multi-track burnout."}];
+const MILESTONES = [{"id": 1, "date": "15 Jan 2027", "wk": "W03", "weekNum": 3, "phase": "Campus (2027\u2013May 2028)", "rm": 4, "title": "Micro-Hustle #2 Public Launch", "criteria": "Demo KPI template live, 10-pt non-SEBI invoice disclaimer ready, first 10 outreaches sent"}, {"id": 2, "date": "21 Mar 2027", "wk": "W12", "weekNum": 12, "phase": "Campus (2027\u2013May 2028)", "rm": 1, "title": "Term III (RMD / LAB / IEP / Core) Completed", "criteria": "All subject-wise CP notes logged; Term III end-term exams cleared"}, {"id": 3, "date": "28 Mar 2027", "wk": "W13", "weekNum": 13, "phase": "Campus (2027\u2013May 2028)", "rm": 8, "title": "Python Finance + 3-Statement/DCF v1 + \u20b95k/mo Hustle", "criteria": "Working pandas/API scripts, 2 linked Excel DCF/forensic models, \u20b95k/mo Micro-Hustle run-rate"}, {"id": 4, "date": "31 Mar 2027", "wk": "W14", "weekNum": 14, "phase": "Campus (2027\u2013May 2028)", "rm": 19, "title": "Standalone Insurance & Separate Bank Account Active", "criteria": "Term life + \u20b910L\u2013\u20b915L personal health policy active; separate Micro-Hustle #2 bank account open"}, {"id": 5, "date": "23 May 2027", "wk": "W21", "weekNum": 21, "phase": "Campus (2027\u2013May 2028)", "rm": 5, "title": "NISM-Series-XV (Research Analyst) Exam Cleared", "criteria": ">=80% on 3 consecutive timed mocks prior; official NISM-XV pass certificate saved"}, {"id": 6, "date": "20 Jun 2027", "wk": "W25", "weekNum": 25, "phase": "Campus (2027\u2013May 2028)", "rm": 2, "title": "Summer Internship & \u20b91.17L RA Seed FD Ring-Fenced", "criteria": "Internship complete; \u20b91.17L+ ring-fenced in FD/liquid bucket for BSE RAASB lien FD + setup"}, {"id": 7, "date": "29 Aug 2027", "wk": "W35", "weekNum": 35, "phase": "Campus (2027\u2013May 2028)", "rm": 8, "title": "Zero-Retention Filing Scraper + RAG v1 Live", "criteria": "Automated NSE/BSE filing & concall pipeline passes 20-filing accuracy benchmark with zero PII leak"}, {"id": 8, "date": "19 Sep 2027", "wk": "W38", "weekNum": 38, "phase": "Campus (2027\u2013May 2028)", "rm": 6, "title": "NISM-Series-X-A (IA Level 1) Exam Cleared", "criteria": ">=80% on 3 timed mocks; official NISM-X-A certificate received"}, {"id": 9, "date": "17 Oct 2027", "wk": "W42", "weekNum": 42, "phase": "Campus (2027\u2013May 2028)", "rm": 17, "title": "Reg 25 Archive, KYC/MITC & Reg 19(vii) Website Live", "criteria": "\u20b91.00L lien FD placed, @valid .ra UPI initiated, Reg 19(vii) AI disclosure live, 5-yr archive tested"}, {"id": 10, "date": "31 Oct 2027", "wk": "W44", "weekNum": 44, "phase": "Campus (2027\u2013May 2028)", "rm": 9, "title": "BSE RAASB Part-Time RA Application Submitted", "criteria": "Complete Part-Time RA dossier filed cleanly with zero pending compliance queries"}, {"id": 11, "date": "26 Dec 2027", "wk": "W52", "weekNum": 52, "phase": "Campus (2027\u2013May 2028)", "rm": 7, "title": "10 Forensic 30-Day-Lagged Reports & 400+ Waitlist", "criteria": "10+ institutional-grade lagged teardowns published; 400+ salaried waitlist emails captured"}, {"id": 12, "date": "20 Feb 2028", "wk": "W60", "weekNum": 60, "phase": "Campus (2027\u2013May 2028)", "rm": 6, "title": "NISM-Series-X-B (IA Level 2) Exam Cleared", "criteria": ">=80% on 3 case-study mocks; official NISM-X-B certificate saved"}, {"id": 13, "date": "28 Feb 2028", "wk": "W62", "weekNum": 62, "phase": "Campus (2027\u2013May 2028)", "rm": 9, "title": "Part-Time RA (INH...) & PaRRVA Activated", "criteria": "SEBI registration certificate active; PaRRVA verification linked from Day 1"}, {"id": 14, "date": "31 Mar 2028", "wk": "W66", "weekNum": 66, "phase": "Campus (2027\u2013May 2028)", "rm": 2, "title": "\u20b919 LPA Non-Securities Offer + Written NOC (or Plan B)", "criteria": "Signed \u20b919 LPA fixed offer with written Employer NOC (Branch A) OR activate Branch B waitlist mode"}, {"id": 15, "date": "15 May 2028", "wk": "W73", "weekNum": 73, "phase": "Campus (2027\u2013May 2028)", "rm": 19, "title": "Mumbai 1 BHK Lease (\u20b960k) & VW Virtus Relocation", "criteria": "Powai/Chandivali 1 BHK secured, deposit paid, car shifted to Mumbai"}, {"id": 16, "date": "31 May 2028", "wk": "W75", "weekNum": 75, "phase": "Campus (2027\u2013May 2028)", "rm": 1, "title": "IIM Trichy Graduation & Live Part-Time RA Pilot", "criteria": "PGPM completed; first 15\u201330 salaried annual RA clients onboarded; side workload <=18 hrs/wk"}, {"id": 17, "date": "01 Jun 2028", "wk": "Phase 2", "weekNum": null, "phase": "Runway (Jun 2028\u2013Jun 2030)", "rm": 20, "title": "Mumbai Job Starts + Kitchen Diet & Gym Unlock", "criteria": "\u20b919 LPA fixed job starts; structured nutrition/diet protocol and full gym schedule activate"}, {"id": 18, "date": "30 Sep 2028", "wk": "Audit 1", "weekNum": null, "phase": "Runway (Jun 2028\u2013Jun 2030)", "rm": 17, "title": "First Annual CA/CS SEBI Compliance Audit", "criteria": "Clean annual compliance audit filed with BSE RAASB; zero adverse observations"}, {"id": 19, "date": "01 Jan 2029", "wk": "RIA Go", "weekNum": null, "phase": "Runway (Jun 2028\u2013Jun 2030)", "rm": 11, "title": "SEBI RIA Advisory Track Activated", "criteria": "Starts mandatory 2-year direct investment advisory experience clock for PMS Principal Officer bar"}, {"id": 20, "date": "01 Jun 2029", "wk": "EMI+Wed", "weekNum": null, "phase": "Runway (Jun 2028\u2013Jun 2030)", "rm": 19, "title": "Marriage Milestone & 15-Yr Loan EMI Begins", "criteria": "\u20b921,353/mo EMI starts on \u20b924.13L balance (6.75%); household outflow stays within \u20b91.59L/mo"}, {"id": 21, "date": "31 Dec 2029", "wk": "75 Cap", "weekNum": null, "phase": "Runway (Jun 2028\u2013Jun 2030)", "rm": 9, "title": "75/75 Part-Time RA Cap & \u20b934L+ Liquid Runway", "criteria": "75 salaried annual subscribers (@ \u20b92k/mo + GST), >=70% renewal, 18\u201320 mos burn in liquid funds"}, {"id": 22, "date": "31 May 2030", "wk": "CPE 1", "weekNum": null, "phase": "Runway (Jun 2028\u2013Jun 2030)", "rm": 5, "title": "NISM-Series-XV 3-Year CPE Renewal", "criteria": "Renewed prior to May 2030 expiry with zero registration interruption"}, {"id": 23, "date": "01 Jul 2030", "wk": "Exit", "weekNum": null, "phase": "Full-Time & Corp (2030\u20132032)", "rm": 10, "title": "Resignation Gate -> Full-Time Individual RA", "criteria": "Exit \u20b919L job & Micro-Hustle #2; convert waitlist to >=112 active subs @ \u20b92k/mo + GST (\u20b926.77L BE)"}, {"id": 24, "date": "31 Mar 2031", "wk": "CPE 2", "weekNum": null, "phase": "Full-Time & Corp (2030\u20132032)", "rm": 6, "title": "NISM-Series-X-A & X-B 3-Year CPE Renewal", "criteria": "Both Investment Adviser certifications renewed prior to expiry"}, {"id": 25, "date": "01 Jul 2031", "wk": "Pvt Ltd", "weekNum": null, "phase": "Full-Time & Corp (2030\u20132032)", "rm": 12, "title": "Corporate RA / IA (Pvt Ltd) Conversion", "criteria": "Triggered once gross revenue clears \u20b940L\u2013\u20b965L+; dedicated Compliance Officer onboarded"}, {"id": 26, "date": "31 Dec 2032", "wk": "PMS Rdy", "weekNum": null, "phase": "Full-Time & Corp (2030\u20132032)", "rm": 16, "title": "NISM-XXI-B Cleared & \u20b95 Cr PMS Seed Ready", "criteria": "2+ yrs verified advisory experience, clean PaRRVA record, \u20b95 Cr net worth commitments secured"}, {"id": 27, "date": "01 Jan 2033", "wk": "Inst. 1", "weekNum": null, "phase": "Institutional (2033\u20132038)", "rm": 13, "title": "SEBI PMS Launch", "criteria": "\u20b95 Cr minimum net worth (\u20b950L liquid), \u20b950L min client ticket, PMS operations live"}, {"id": 28, "date": "01 Jan 2035", "wk": "Inst. 2", "weekNum": null, "phase": "Institutional (2033\u20132038)", "rm": 14, "title": "SEBI Category III AIF Launch", "criteria": "NISM-XIX-C/E cleared, \u20b920 Cr min scheme corpus, custodian appointed, \u20b91 Cr cash sponsor interest"}, {"id": 29, "date": "31 Dec 2038", "wk": "AMC Arc", "weekNum": null, "phase": "Institutional (2033\u20132038)", "rm": 15, "title": "SEBI Mutual Fund AMC Target Horizon", "criteria": "Route 1 (\u20b950 Cr, 5-yr \u20b910 Cr avg profit), Route 2 (\u20b9150 Cr), or MF Lite (\u20b935 Cr\u2013\u20b975 Cr) with co-sponsor"}];
+const GATES = [{"date": "2027-04", "label": "Summer Intern", "desc": "Apr\u2013Jun 2027: Summer Internship & stipend ring-fence for \u20b91.17L RA FD"}, {"date": "2027-10", "label": "RA Filing", "desc": "Oct 2027: BSE RAASB Part-Time RA filing, \u20b91L FD, Reg 19(vii) site & Reg 25 archive"}, {"date": "2028-05", "label": "MBA Grad+Move", "desc": "May 2028: IIM Trichy graduation, Campus AI stack live, Mumbai 1 BHK move-in"}, {"date": "2028-06", "label": "Job+Diet Start", "desc": "Jun 2028: \u20b919 LPA non-securities job starts & Mumbai Kitchen Diet + Gym unlock"}, {"date": "2029-06", "label": "EMI+Marriage", "desc": "Jun 2029: 15-yr \u20b921,353 EMI starts & marriage milestone (\u20b91.59L/mo burn)"}, {"date": "2030-07", "label": "Full-Time Exit", "desc": "Jul 2030: Resignation Gate at 112 subs BE (\u20b934L+ runway) + NISM-XV CPE"}, {"date": "2033-01", "label": "PMS Launch", "desc": "Jan 2033: Institutional Phase begins \u2014 \u20b95 Cr net-worth SEBI PMS launch"}, {"date": "2038-12", "label": "AMC Horizon", "desc": "Dec 2038: Target completion of the 6-year PMS -> Cat III AIF -> MF AMC arc"}];
+
+const CAT_THEME = {
+  "Campus & Career":       { main: "#7da2cc", bg: "#202a37", bd: "#35475e", tx: "#adc7e4", short: "Campus" },
+  "SEBI & Certifications": { main: "#a98ec8", bg: "#282234", bd: "#443859", tx: "#cbb7e2", short: "SEBI" },
+  "AI, Content & Growth":  { main: "#6eb29f", bg: "#1d2d2a", bd: "#314d47", tx: "#a1d4c5", short: "AI & Growth" },
+  "Finance & Wellness":    { main: "#d4986c", bg: "#2f251f", bd: "#513e31", tx: "#e6bc9c", short: "Fin & Health" }
+};
+
+const CAT_COLORS = {
+  "Campus & Career": "#7da2cc",
+  "SEBI & Certifications": "#a98ec8",
+  "AI, Content & Growth": "#6eb29f",
+  "Finance & Wellness": "#d4986c"
+};
+
+const PHASES = [
+  { id: 1, label: "P1 · Jan–Mar 27", firstWeek: 1,  fitness: "Kaizen Stage 1: 2× 15–18 min easy morning jogs + Cricket on non-jog days · Zero diet until Jun 2028" },
+  { id: 2, label: "P2 · Apr–Jun 27", firstWeek: 14, fitness: "Kaizen Stage 2 (Internship): 2–3× 20 min morning jogs + Weekend Cricket · Zero diet until Jun 2028" },
+  { id: 3, label: "P3 · Jul–Sep 27", firstWeek: 27, fitness: "Kaizen Stage 3: 3× 25 min jogs + Cricket on alternate days + 2× 15 min bodyweight mobility · Zero diet" },
+  { id: 4, label: "P4 · Oct–Dec 27", firstWeek: 40, fitness: "Kaizen Stage 3+: 3× 30 min jogs + Cricket on alternate days + 2× 20 min bodyweight strength · Zero diet" },
+  { id: 5, label: "P5 · Jan–May 28", firstWeek: 53, fitness: "Kaizen Stage 4 Bridge: 3× 35 min beginner gym + Cricket/easy jog on alternate days · Diet unlocks Jun 2028!" }
+];
+
+// ==================== STATE & LOCALSTORAGE ====================
+const STORAGE_KEY = "kaizen_master_dashboard_v1";
+
+let state = {
+  sheet: "tasks",
+  week: 1,
+  selectedRoadmap: 0,
+  filtersCollapsed: false,
+  collapsedGroups: {},
+  doneTasks: {},
+  doneMilestones: {},
+  customTasks: {},
+  theme: "dark",
+  ganttRange: "master",
+  ganttCat: "All",
+  selectedGanttRm: 1
+};
+
+
+const THEME_PALETTES = {
+  dark: {
+    grads: {
+      weekly: ["#7da2cc", "#6eb29f", "#d4986c"],
+      gates: ["#a98ec8", "#6eb29f"],
+      ms: ["#a98ec8", "#6eb29f"]
+    },
+    catTheme: {
+      "Campus & Career":       { main: "#7da2cc", bg: "#202a37", bd: "#35475e", tx: "#adc7e4", short: "Campus" },
+      "SEBI & Certifications": { main: "#a98ec8", bg: "#282234", bd: "#443859", tx: "#cbb7e2", short: "SEBI" },
+      "AI, Content & Growth":  { main: "#6eb29f", bg: "#1d2d2a", bd: "#314d47", tx: "#a1d4c5", short: "AI & Growth" },
+      "Finance & Wellness":    { main: "#d4986c", bg: "#2f251f", bd: "#513e31", tx: "#e6bc9c", short: "Fin & Health" }
+    },
+    catColors: {
+      "Campus & Career": "#7da2cc",
+      "SEBI & Certifications": "#a98ec8",
+      "AI, Content & Growth": "#6eb29f",
+      "Finance & Wellness": "#d4986c"
+    },
+    allChipStyle: "--chip-bg:#252b36; --chip-bd:#3d4658; --chip-tx:#d7dde6; --chip-active:#7da5be;",
+    fallbackDot: "#788496",
+    fallbackBar: "#7da2cc"
+  },
+  light: {
+    grads: {
+      weekly: ["#5a7ea6", "#4e8d7b", "#c28152"],
+      gates: ["#856ba3", "#4e8d7b"],
+      ms: ["#856ba3", "#4e8d7b"]
+    },
+    catTheme: {
+      "Campus & Career":       { main: "#5a7ea6", bg: "#eaf0f7", bd: "#c7d8ea", tx: "#385575", short: "Campus" },
+      "SEBI & Certifications": { main: "#856ba3", bg: "#f1ecf7", bd: "#d7c9e6", tx: "#584273", short: "SEBI" },
+      "AI, Content & Growth":  { main: "#4e8d7b", bg: "#e8f3ef", bd: "#c0dfd5", tx: "#2f6153", short: "AI & Growth" },
+      "Finance & Wellness":    { main: "#c28152", bg: "#f8eee5", bd: "#e8ccb5", tx: "#7e4e2c", short: "Fin & Health" }
+    },
+    catColors: {
+      "Campus & Career": "#5a7ea6",
+      "SEBI & Certifications": "#856ba3",
+      "AI, Content & Growth": "#4e8d7b",
+      "Finance & Wellness": "#c28152"
+    },
+    allChipStyle: "--chip-bg:#efeae1; --chip-bd:#d1c8ba; --chip-tx:#353d47; --chip-active:#4c6f82;",
+    fallbackDot: "#7b8491",
+    fallbackBar: "#5a7ea6"
+  }
+};
+
+function applyTheme(theme) {
+  const mode = theme === "light" ? "light" : "dark";
+  state.theme = mode;
+  document.documentElement.setAttribute("data-theme", mode);
+
+  const pal = THEME_PALETTES[mode];
+  Object.assign(CAT_THEME, pal.catTheme);
+  Object.assign(CAT_COLORS, pal.catColors);
+
+  const setStops = (gradId, colors) => {
+    const stops = document.querySelectorAll(`#${gradId} stop`);
+    stops.forEach((s, i) => { if (colors[i]) s.setAttribute("stop-color", colors[i]); });
+  };
+  setStops("weeklyRingGrad", pal.grads.weekly);
+  setStops("gatesRingGrad", pal.grads.gates);
+  setStops("msRingGrad", pal.grads.ms);
+
+  const btn = document.getElementById("themeToggleBtn");
+  if (btn) {
+    btn.textContent = mode === "dark" ? "☀ Light Mode" : "🌙 Dark Mode";
+    btn.setAttribute("aria-pressed", mode === "light" ? "true" : "false");
+  }
+}
+
+function toggleTheme() {
+  const next = state.theme === "light" ? "dark" : "light";
+  const root = document.documentElement;
+  clearTimeout(window.__themeTimer);
+  root.classList.add("theme-transitioning");
+
+  requestAnimationFrame(() => {
+    applyTheme(next);
+    saveState();
+    renderAll();
+    showToast(next === "light" ? "Switched to Light Mode" : "Switched to Dark Mode");
+  });
+
+  window.__themeTimer = setTimeout(() => {
+    root.classList.remove("theme-transitioning");
+  }, 560);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (e) {}
+}
+
+const IDB_DB = "kaizen_os_db";
+const IDB_STORE = "kv";
+
+function idbWrite(payload) {
+  try {
+    if (!("indexedDB" in window)) return;
+    const req = indexedDB.open(IDB_DB, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => {
+      const tx = req.result.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+    };
+  } catch (e) {}
+}
+
+function idbHydrate(onLoaded) {
+  try {
+    if (!("indexedDB" in window)) return;
+    const req = indexedDB.open(IDB_DB, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => {
+      const tx = req.result.transaction(IDB_STORE, "readonly");
+      const getReq = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+      getReq.onsuccess = () => {
+        if (getReq.result && typeof getReq.result === "object") {
+          onLoaded(getReq.result);
+        }
+      };
+    };
+  } catch (e) {}
+}
+
+function saveState() {
+  const serialized = JSON.stringify(state);
+  let lsOk = false;
+  try {
+    localStorage.setItem(STORAGE_KEY, serialized);
+    lsOk = true;
+  } catch (e) {}
+  idbWrite(Object.assign({}, state));
+  const pill = document.getElementById("storageStatus");
+  if (pill) {
+    pill.textContent = lsOk ? "✓ Saved (LS+IDB)" : "✓ Saved (IDB)";
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+// ==================== CIRCULAR PROGRESS RING HELPER ====================
+function updateRing(circleId, pctId, fracId, done, total, radius, strokeColor) {
+  const circ = 2 * Math.PI * radius;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  const offset = circ * (1 - (total > 0 ? done / total : 0));
+  const cEl = document.getElementById(circleId);
+  if (cEl) {
+    cEl.style.strokeDasharray = circ.toFixed(2);
+    cEl.style.strokeDashoffset = offset.toFixed(2);
+    if (strokeColor) cEl.setAttribute("stroke", strokeColor);
+  }
+  const pEl = document.getElementById(pctId);
+  if (pEl) pEl.textContent = `${pct}%`;
+  const fEl = document.getElementById(fracId);
+  if (fEl) fEl.textContent = `${done}/${total}`;
+}
+
+// ==================== ATOMIC WEEKLY TASK GENERATOR (75 WEEKS) ====================
+const NISM_XV_CH = [
+  "Ch 1: Intro to Research Analyst Profession", "Ch 2: Intro to Securities Market",
+  "Ch 3: Terminology in Equity & Debt Markets", "Ch 4: Fundamentals of Research",
+  "Ch 5: Economic Analysis", "Ch 6: Industry Analysis",
+  "Ch 7: Company Analysis — Qualitative", "Ch 8: Company Analysis — Quantitative",
+  "Ch 9: Corporate Actions", "Ch 10: Valuation Principles",
+  "Ch 11: Fundamentals of Risk & Return", "Ch 12: Qualities of a Good Research Report & SEBI Regs"
+];
+
+const NISM_XA_CH = [
+  "Ch 1: Personal Financial Planning Basics", "Ch 2: Time Value of Money & Math",
+  "Ch 3: Evaluating Financial Position", "Ch 4: Debt Management & Loans",
+  "Ch 5: Investment Products — Equity & Debt", "Ch 6: Mutual Funds & ETFs",
+  "Ch 7: Managed Portfolios & Derivatives", "Ch 8: Asset Allocation & Rebalancing",
+  "Ch 9: Insurance Planning", "Ch 10: Retirement Planning",
+  "Ch 11: Tax & Estate Planning", "Ch 12: Regulatory Environment & Compliance"
+];
+
+const NISM_XB_CH = [
+  "Ch 1: Risk Profiling & Portfolio Construction", "Ch 2: Behavioral Finance in Advisory",
+  "Ch 3: Operational Aspects of IA", "Ch 4: Comprehensive Financial Plan Case 1",
+  "Ch 5: Tax Optimization Numericals", "Ch 6: Retirement Corpus Case Study",
+  "Ch 7: Insurance Adequacy Numericals", "Ch 8: Portfolio Performance Evaluation",
+  "Ch 9: SEBI IA Regulations & Code of Conduct", "Ch 10: Comprehensive Case Integration"
+];
+
+const SEBI_CLAUSES = [
+  "SEBI (RA) Reg 16 — Personal trading 30-day pre / 5-day post blackouts",
+  "SEBI (RA) Reg 19(vii) — Specific AI extent-of-use disclosure rule",
+  "SEBI (RA) Reg 24(7) — Zero liability shield & client PII protection on AI",
+  "SEBI (RA) Reg 25 — 5-year tamper-evident records & call/digital audit trail",
+  "SEBI May 8, 2026 Circular — Strict 30-day price lag for educational content",
+  "SEBI Feb 6, 2026 Master Circular — Part-Time RA <=75 client cap & deposit slabs",
+  "SEBI Fee Rules — ₹1,51,000/family cap excl. GST & pro-rata refund mandate",
+  "SEBI PaRRVA Guidelines — Verified past risk & return disclosure rules",
+  "SEBI UPSI & Insider Trading — Restricted-list firewall for corporate employers",
+  "BSE RAASB Annual Compliance Audit — Apr–Sep external CA/CS checklist"
+];
+
+function getWeekTasks(w) {
+  const tasks = [];
+  const add = (rm, tag, title, effort) => {
+    const idx = tasks.length + 1;
+    tasks.push({ id: `w${w}_r${rm}_${idx}`, rm, tag, title, effort });
+  };
+
+  // ---------- RM 01: MBA ACADEMICS (SUBJECT-WISE) ----------
+  if (w === 1) {
+    add(1, "RMD", "Map Term III RMD syllabus & block CP reading slots", "15m");
+    add(1, "LAB", "Map Term III LAB syllabus & list key Business Law cases", "15m");
+    add(1, "IEP", "Map Term III IEP syllabus & macro policy reading schedule", "15m");
+    add(1, "Core", "List remaining Term III core subjects & fix daily CP-first window", "15m");
+  } else if (w >= 2 && w <= 10) {
+    add(1, "RMD", `Pre-read Week ${w} RMD case & write 2 quant/method CP points`, "20m");
+    add(1, "RMD", "Post-class RMD summary + solve 3 practice problems", "20m");
+    add(1, "LAB", `Pre-read Week ${w} LAB legal case & note 2 statutory sections for CP`, "20m");
+    add(1, "LAB", "Link 1 Business Law takeaway to SEBI / Company Law notes", "15m");
+    add(1, "IEP", `Pre-read Week ${w} IEP policy brief & note 2 macro data points for CP`, "20m");
+    add(1, "IEP", "Log 1 RBI / India macro indicator update in 3 crisp bullets", "15m");
+    add(1, "Core", `Pre-read Week ${w} Term III Core (Fin/Ops/Strategy) deck & 1 CP point`, "20m");
+    add(1, "Core", "Post-class Core formula / framework 15-min revision drill", "15m");
+  } else if (w === 11 || w === 12) {
+    const lbl = w === 11 ? "Revision Mock #1" : "Final Timed End-Term Drill";
+    add(1, "RMD", `RMD — ${lbl} & formula sheet check`, "25m");
+    add(1, "LAB", `LAB — ${lbl} (case-law & section recall)`, "25m");
+    add(1, "IEP", `IEP — ${lbl} (macro policy & data synthesis)`, "25m");
+    add(1, "Core", `Term III Core — ${lbl} & weak-topic fix`, "25m");
+  } else if (w === 13) {
+    add(1, "Review", "Archive Term III RMD/LAB/IEP notes cleanly into study vault", "20m");
+    add(1, "Electives", "Lock Term IV electives aligned to Valuation, Derivatives & Supply Chain", "20m");
+  } else if (w >= 14 && w <= 26) {
+    add(1, "Intern", `Draft Week ${w - 13} Summer Internship deliverable micro-checklist`, "15m");
+    add(1, "Intern", "Execute core internship analysis / deck milestone block", "30m");
+    add(1, "Intern", "Send concise Friday progress update to internship mentor", "10m");
+  } else if (w >= 27 && w <= 39) {
+    add(1, "FSA & Val", "Pre-read Financial Statement Analysis / Valuation case & 2 CP points", "20m");
+    add(1, "FSA & Val", "Post-class FSA accounting adjustment / ratio drill", "20m");
+    add(1, "Deriv", "Pre-read Derivatives & Risk case & highlight key hedging formula", "20m");
+    add(1, "Deriv", "Solve 3 options/futures payoff problems post-class", "20m");
+    add(1, "Ops/SCM", "Pre-read Supply Chain Analytics case & prep 2 CP insights", "20m");
+    add(1, "Ops/SCM", "Post-class ops model / Excel optimization summary", "15m");
+    add(1, "Strategy", "Pre-read Term IV Strategy case & frame 1 structured CP view", "20m");
+    add(1, "Strategy", "Post-class 5-line industry moat synthesis", "15m");
+  } else if (w >= 40 && w <= 52) {
+    add(1, "Port Mgmt", "Pre-read Portfolio Management case & note 2 risk/return CP points", "20m");
+    add(1, "Port Mgmt", "Post-class Sharpe/Sortino/factor attribution problem drill", "20m");
+    add(1, "Fixed Inc", "Pre-read Fixed Income / Macro brief & yield-curve CP prep", "20m");
+    add(1, "Fixed Inc", "Post-class duration / credit spread quick calculation", "15m");
+    add(1, "Consult", "Pre-read Consulting / Ops case & structure issue tree", "20m");
+    add(1, "Consult", "Post-class slide synthesis & MECE takeaway check", "15m");
+    add(1, "Biz AI", "Pre-read Business AI / Analytics reading & prep 1 implementation point", "20m");
+    add(1, "Biz AI", "Post-class workflow mapping note for RA automation", "15m");
+  } else {
+    add(1, "Alts/PE", "Pre-read Alternatives / PE-VC / AIF case & prep 2 CP points", "20m");
+    add(1, "Alts/PE", "Post-class fund structure / waterfall math review", "15m");
+    add(1, "Corp Gov", "Pre-read Corporate Governance case & link to SEBI Fit & Proper rules", "20m");
+    add(1, "Corp Gov", "Post-class board / audit red-flag checklist update", "15m");
+    add(1, "Capstone", "Execute weekly Term VI Capstone research / writing block", "25m");
+    add(1, "Capstone", "Review Capstone milestones & faculty feedback log", "15m");
+  }
+
+  // ---------- RM 02: INTERNSHIPS, PLACEMENTS & NOC ----------
+  if (w === 1) {
+    add(2, "Target", "Create non-securities target sheet (exclude brokerages, AMCs, PMS, IB)", "15m");
+  } else if (w <= 13) {
+    add(2, "Shortlist", "Add 5 non-securities Supply Chain / Ops / Tech firms & check work culture", "15m");
+    add(2, "Resume", "Tighten 1 quantified resume bullet (highlight Excel/AI automation)", "15m");
+    add(2, "Case Prep", "Run 1 timed 15-min guesstimate or Supply Chain mini-case", "15m");
+  } else if (w <= 26) {
+    add(2, "PPO/NOC", w === 20 ? "Discreetly verify internship firm's outside-work / NOC policy for PPO fit" : "Log 1 quantified internship impact bullet for final placement CV", "15m");
+    add(2, "Network", "Connect with 2 alumni in non-securities Mumbai Ops/Tech/Consulting roles", "15m");
+  } else if (w <= 66) {
+    add(2, "₹19L List", "Research 3 Mumbai non-securities firms (₹19 LPA fixed) & dual-employment clauses", "15m");
+    add(2, "Mock Int", "Run 1 timed Ops / Consulting / Analytics interview drill", "20m");
+    add(2, "NOC Prep", w >= 40 ? "Refine polite pre-offer Employer NOC request script & Branch B trigger rules" : "Update CV with live Python/RAG & Excel KPI metrics", "15m");
+  } else {
+    add(2, "Onboard", "Complete corporate joining docs, written NOC confirmation (or activate Branch B)", "20m");
+    add(2, "UPSI Map", "List employer's listed clients/partners to seed your restricted-list firewall", "15m");
+  }
+
+  // ---------- RM 04: MICRO-HUSTLE #2 (EXCEL/KPI & NO-CODE AI) ----------
+  if (w === 1) {
+    add(4, "Setup", "Create clean Micro-Hustle #2 folder & list 3 SME Excel/KPI pain points", "15m");
+  } else if (w === 2) {
+    add(4, "Demo 1", "Design raw sales/inventory sample table in Excel", "20m");
+    add(4, "Demo 1", "Build Power Query auto-refresh & clean KPI summary tab", "25m");
+    add(4, "Legal", "Add mandatory 10-point non-SEBI services disclaimer to invoice template", "10m");
+  } else if (w === 3) {
+    add(4, "Launch", "Publish Demo #1 visual showcase post (Mid-Jan Micro-Hustle #2 Launch)", "20m");
+    add(4, "Outreach", "Send 5 personalized outreach messages to SME / startup founders", "20m");
+    add(4, "Outreach", "Send 5 more outreach messages & log replies in simple CRM sheet", "20m");
+  } else if (w <= 13) {
+    add(4, "Outreach", "Send 5 targeted founder/ops-lead outreach messages for Excel KPI automation", "15m");
+    add(4, "Product", "Build or refine 1 reusable Power Query / KPI template module (target ₹5k/mo)", "25m");
+    add(4, "Delivery", "Deliver client dashboard update & issue compliant non-SEBI invoice", "20m");
+  } else if (w <= 26) {
+    add(4, "Lean Ops", "Run lean template-based client delivery (keep internship side load minimal)", "25m");
+    add(4, "Automate", "Convert 1 repetitive manual Excel formatting step into Python/n8n macro", "20m");
+  } else {
+    const targetRev = w <= 39 ? "₹15k–₹25k/mo" : (w <= 52 ? "₹25k–₹35k/mo" : "₹30k–₹50k/mo");
+    add(4, "Outreach", `Send 5 productized retainer pitches (target run-rate: ${targetRev})`, "15m");
+    add(4, "System", "Refine n8n / Excel automation template to keep delivery under 7 hrs/wk", "25m");
+    add(4, "Billing", "Audit client delivery turnaround & non-SEBI disclaimer on all invoices", "15m");
+  }
+
+  // ---------- RM 05: NISM-SERIES-XV (W01–W21 — STRICTLY ATOMIC, NEVER BUNDLED) ----------
+  if (w === 1) {
+    add(5, "Setup", "Download official NISM-Series-XV workbook PDF", "10m");
+    add(5, "Plan", "Count all 12 chapters & mark 23 May 2027 hard exam cutoff", "10m");
+  } else if (w >= 2 && w <= 7) {
+    const c1 = NISM_XV_CH[(w - 2) * 2];
+    const c2 = NISM_XV_CH[(w - 2) * 2 + 1];
+    add(5, "Read A", `Read NISM-XV ${c1} & highlight key terms`, "25m");
+    add(5, "Read B", `Read NISM-XV ${c2} & jot 5 formula/concept bullets`, "25m");
+    add(5, "MCQ", "Solve 30 timed MCQs on this week's 2 chapters (target >=80%)", "25m");
+    add(5, "Errors", "Review every wrong MCQ & add exact reasoning to mistake log", "15m");
+  } else if (w >= 8 && w <= 13) {
+    const revCh = NISM_XV_CH[((w - 8) * 2) % 12];
+    add(5, "Revise", `Deep-revise ${revCh} & numerical valuation formulas`, "25m");
+    add(5, "Drill", "Solve 35 timed numerical & SEBI regulation MCQs", "25m");
+    add(5, "Errors", "Audit weak questions & flash-review mistake log", "15m");
+    if (w === 13) add(5, "Book", "Book May 2027 NISM-Series-XV exam slot on NISM portal", "15m");
+  } else if (w >= 14 && w <= 20) {
+    add(5, "Mock", `Sit full timed NISM-XV Mock Test #${w - 13} (hard cutoff >=80%)`, "45m");
+    add(5, "Audit", "Grade mock & dissect every wrong/guessed answer", "20m");
+    add(5, "Formulas", "15-min rapid drill on valuation ratios, corporate actions & SEBI Regs", "15m");
+  } else if (w === 21) {
+    add(5, "EXAM", "Sit & clear NISM-Series-XV Exam (Cutoff: 23 May 2027)", "120m");
+    add(5, "Vault", "Save NISM-XV certificate & log May 2030 3-yr CPE renewal reminder", "10m");
+  }
+
+  // ---------- RM 06: NISM-SERIES-X-A & X-B (W22–W60 — STRICTLY ATOMIC) ----------
+  if (w === 22) {
+    add(6, "Setup", "Download NISM-Series-X-A (IA Level 1) official workbook PDF", "10m");
+    add(6, "Plan", "Map 12 chapters to clear X-A by 19 Sep 2027 (W38)", "10m");
+  } else if (w >= 23 && w <= 28) {
+    const c1 = NISM_XA_CH[(w - 23) * 2];
+    const c2 = NISM_XA_CH[(w - 23) * 2 + 1];
+    add(6, "Read A", `Read NISM-X-A ${c1}`, "25m");
+    add(6, "Read B", `Read NISM-X-A ${c2} & note formulas`, "25m");
+    add(6, "MCQ", "Solve 30 timed X-A MCQs (target >=80%)", "25m");
+    add(6, "Errors", "Log & fix every incorrect X-A MCQ", "15m");
+  } else if (w >= 29 && w <= 37) {
+    add(6, "Numericals", "Practice 15 TVM / retirement / tax planning numericals", "25m");
+    add(6, "Mock", `Timed NISM-X-A ${w >= 35 ? "Full Mock (cutoff >=80%)" : "Sectional Test (40 Qs)"}`, w >= 35 ? "45m" : "25m");
+    add(6, "Errors", "Update X-A mistake log & re-solve missed calculations", "15m");
+    if (w === 34) add(6, "Book", "Book Sep 2027 NISM-Series-X-A exam slot", "15m");
+  } else if (w === 38) {
+    add(6, "EXAM", "Sit & clear NISM-Series-X-A Exam (Cutoff: 19 Sep 2027)", "120m");
+    add(6, "Vault", "Save NISM-X-A certificate & log Sep 2030 CPE reminder", "10m");
+  } else if (w === 40) {
+    add(6, "Setup", "Download NISM-Series-X-B (IA Level 2) workbook & case-study pack", "10m");
+    add(6, "Plan", "Map 10 modules to clear X-B by 20 Feb 2028 (W60)", "10m");
+  } else if (w >= 41 && w <= 50) {
+    const ch = NISM_XB_CH[w - 41];
+    add(6, "Read", `Read NISM-X-B ${ch}`, "25m");
+    add(6, "Case Calc", "Work through 1 full financial-plan case numerical in Excel", "25m");
+    add(6, "MCQ", "Solve 25 timed X-B case-study MCQs (target >=80%)", "25m");
+    add(6, "Errors", "Audit wrong case calculations & update formula sheet", "15m");
+  } else if (w >= 51 && w <= 59) {
+    add(6, "Mock", `Sit timed NISM-X-B ${w >= 57 ? "Full Case Mock (cutoff >=80%)" : "Case Sectional Drill"}`, w >= 57 ? "45m" : "25m");
+    add(6, "Errors", "Audit mock errors & tighten IA compliance rules", "20m");
+    if (w === 55) add(6, "Book", "Book Feb 2028 NISM-Series-X-B exam slot", "15m");
+  } else if (w === 60) {
+    add(6, "EXAM", "Sit & clear NISM-Series-X-B Exam (Cutoff: 20 Feb 2028)", "120m");
+    add(6, "Vault", "Save NISM-X-B certificate & log Feb 2031 CPE reminder", "10m");
+  }
+
+  // ---------- RM 07: 30-DAY-LAGGED EDUCATIONAL BLOG & WAITLIST ----------
+  if (w === 1) {
+    add(7, "Topics", "List 5 historical listed companies (market data >30 days old) for teardowns", "15m");
+  } else {
+    add(7, "Lag Check", "Verify all charts/prices for draft post are strictly >=30 days old (zero live tips)", "10m");
+    add(7, "Draft", `Write 500-word forensic/educational breakdown (Issue #${Math.ceil(w / 2)})`, "25m");
+    if (w % 2 === 1 || w >= 27) {
+      add(7, "Publish", w >= 27 ? "Publish weekly lagged post & check salaried waitlist signup count" : "Edit & publish bi-weekly lagged post on blog/Substack", "15m");
+    }
+  }
+
+  // ---------- RM 08: AGENTIC AI, PYTHON/RAG & REG 25 STACK ----------
+  if (w === 1) {
+    add(8, "Setup", "Install Python 3, VS Code, pandas & initialize local Git workspace", "25m");
+  } else if (w <= 13) {
+    const pyLabs = [
+      "pandas balance-sheet CSV cleaner & ROE/ROCE calculator",
+      "public JSON financial data fetch & SQLite table exporter",
+      "5-year CFO/PAT & working-capital ratio script",
+      "automated peer-comparison Excel writer (openpyxl)",
+      "Beneish M-Score formula script in Python",
+      "receivables & inventory-days anomaly detector",
+      "multi-company screener filter script",
+      "PDF table extractor test on 1 annual report",
+      "structured SQLite research-log database schema",
+      "automated weekly financial-metric CSV updater",
+      "script error-handling & unit-test pass",
+      "Python Finance Stack v1 end-to-end verification"
+    ];
+    const lab = pyLabs[(w - 2) % pyLabs.length];
+    add(8, "Code", `Python Lab: build ${lab}`, "25m");
+    add(8, "Test", "Run script on real historical NSE/BSE company data & check outputs", "20m");
+    add(8, "Commit", "Document function usage & commit clean code to local Git", "10m");
+  } else if (w <= 26) {
+    add(8, "LLM API", "Test 1 zero-data-retention LLM API call (Reg 24(7) compliant; zero client PII)", "20m");
+    add(8, "Extract", "Write structured JSON prompt to parse MD&A risks / concall guidance", "20m");
+    add(8, "Verify", "Spot-check extracted numbers against source PDF to measure accuracy", "15m");
+  } else if (w <= 39) {
+    const sprint = w <= 31 ? "NSE/BSE filing & concall ingestion + RAG store" : (w <= 35 ? "forensic red-flag agent & 20-filing accuracy benchmark" : "sector-valuation agent & Reg 25 tamper-evident archive draft");
+    add(8, "Build", `Campus AI Sprint: code module for ${sprint}`, "25m");
+    add(8, "Eval", "Run accuracy / hallucination check on 2 real test filings", "20m");
+    add(8, "Log", "Verify SHA-256 timestamped audit log & zero-PII isolation", "15m");
+  } else if (w <= 52) {
+    add(8, "KYC Flow", "Build/test automated KYC/KRA + MITC e-sign onboarding step", "25m");
+    add(8, "Reg 25", "Red-team 5-year tamper-evident archive (report + rationale + comms)", "20m");
+    add(8, "UPSI", "Test automated UPSI restricted-list blocker before report generation", "15m");
+  } else {
+    add(8, "Pipeline", "Run AI 30-day-lagged blog repurposing workflow from older research frameworks", "20m");
+    add(8, "Timer", "Audit weekly automated side-stack time (keep total <=18 hrs/wk)", "15m");
+    add(8, "Maintain", "Fix 1 prompt/API edge case & back up Reg 25 compliance vault", "15m");
+  }
+
+  // ---------- RM 09: EQUITY MASTERY & SEBI PART-TIME RA ----------
+  if (w === 1) {
+    add(9, "AR Pick", "Download 5-year Annual Report PDF of Company #1 for forensic teardown", "15m");
+  } else if (w <= 39) {
+    const eqStep = w <= 13 ? "3-statement linked Excel model & DCF sheet" : (w <= 26 ? "concall management-guidance vs. actuals tracker" : "full institutional-grade valuation & forensic memo");
+    add(9, "Read AR", "Read 10 pages of target Annual Report MD&A / footnotes / concall", "25m");
+    add(9, "Model", `Build/update 1 block of ${eqStep}`, "25m");
+    add(9, "Forensic", "Run 1 red-flag check (CFO/PAT, Beneish M-Score, RPTs, pledged shares)", "20m");
+  } else if (w >= 40 && w <= 44) {
+    const filingSteps = {
+      40: ["Open dedicated RA bank account (zero commingling with side hustle)", "Apply for @valid .ra UPI handle with bank", "Draft SEBI-compliant RA website structure"],
+      41: ["Place ₹1,00,000 lien-marked FD for BSE RAASB (<=150 client slab)", "Publish SEBI Investor Charter, SCORES & SmartODR links on website", "Write specific Reg 19(vii) AI extent-of-use disclosure on site & T&Cs"],
+      42: ["Test live KYC/MITC e-sign & pro-rata refund policy page (Cutoff: 17 Oct)", "Verify Reg 25 archive captures timestamps & rationale cleanly", "Compile net-worth/qualification/NISM-XV dossier"],
+      43: ["Complete BSE RAASB Part-Time RA online application form", "Double-check non-securities & Part-Time RA label declarations", "Pay application fee & verify uploaded attachments"],
+      44: ["Submit BSE RAASB Part-Time RA Application (Cutoff: 31 Oct 2027)", "Save acknowledgement receipt & set weekly query-check reminder", "Continue forensic teardown #8 (30-day-lagged only until INH active)"]
+    };
+    filingSteps[w].forEach((t, i) => add(9, `File ${i + 1}`, t, "25m"));
+  } else if (w >= 45 && w <= 57) {
+    add(9, "RAASB", "Check BSE RAASB portal for any application queries & respond within 24h", "15m");
+    add(9, "Research", "Build 1 deep forensic/valuation model (lagged draft until INH granted)", "25m");
+    add(9, "PaRRVA", "Prepare PaRRVA onboarding docs & attribution tracking sheet", "15m");
+  } else if (w === 62) {
+    add(9, "INH Live", "Activate Part-Time RA (INH...) registration (Cutoff: 28 Feb 2028)", "20m");
+    add(9, "PaRRVA", "Enroll in PaRRVA on Day 1 for verified risk/return tracking", "25m");
+    add(9, "Pilot", "Open annual-plan pilot slots (₹1.5k–₹2k/mo + GST) to warm salaried waitlist", "20m");
+  } else {
+    add(9, "Research", "Review watchlist fundamentals & human-verify AI-ingested quarterly filings", "25m");
+    add(9, "Clients", "Onboard new salaried annual subscribers (strict KYC + MITC e-sign first)", "20m");
+    add(9, "Archive", "Confirm every client report, rationale & query is logged in Reg 25 vault", "15m");
+  }
+
+  // ---------- RM 17: LEGAL, COMPLIANCE & GOVERNANCE ----------
+  const clause = SEBI_CLAUSES[(w - 1) % SEBI_CLAUSES.length];
+  add(17, "SEBI Rule", `Read & note 1 compliance clause: ${clause}`, "15m");
+  add(17, "Audit Log", w >= 63 ? "Update live Reg 25 & Apr–Sep Annual CA/CS Compliance Audit folder" : "Update compliance checklist & UPSI restricted-list template", "10m");
+
+  // ---------- RM 18: CLIENT ACQUISITION, BRAND & DISTRIBUTION ----------
+  if (w === 1) {
+    add(18, "Position", "Define audience split: Students -> Free Lagged Blog | Salaried 24–38 -> Paid RA", "15m");
+  } else {
+    add(18, "Content", "Write 1 short educational LinkedIn/X thread (30-day-lagged insight for salaried 24–38)", "15m");
+    add(18, "Engage", "Reply to waitlist reader comments & engage on 5 quality finance threads", "10m");
+  }
+
+  // ---------- RM 19: PERSONAL FINANCE, 15-YR LOAN, INSURANCE & MOVE-IN ----------
+  add(19, "Cash Log", "Log weekly campus expenses, bank balance & 6.75% education loan SI", "10m");
+  if (w === 8) add(19, "Insure", "Compare 3 standalone Term Life & ₹10L–₹15L personal Health Insurance quotes", "25m");
+  else if (w === 10) add(19, "Bank", "Open separate bank account for Micro-Hustle #2 (strict non-commingling)", "25m");
+  else if (w === 13) add(19, "Insure", "Finalize & bind standalone Term + Health Insurance (Cutoff: 31 Mar 2027)", "25m");
+  else if (w === 18 || w === 25) add(19, "Stipend", "Ring-fence ₹1.17L+ from internship stipend into dedicated RA FD/liquid bucket", "15m");
+  else if (w === 11 || w === 24 || w === 37 || w === 50 || w === 63) add(19, "Tax/GST", "Check Advance Tax installment date (15 Mar/Jun/Sep/Dec) & ₹20L GST tracker", "15m");
+  else if (w >= 64 && w <= 73) add(19, "Mumbai", w <= 69 ? "Shortlist Powai/Chandivali 1 BHK rentals (₹60k budget, ₹1.8L–₹2.4L deposit)" : "Finalize Mumbai 1 BHK lease & schedule VW Virtus relocation (Cutoff: 15 May)", "20m");
+  else add(19, "Runway", "Update liquid buffer progress toward ₹34L–₹42L (18–24 mo) exit runway", "10m");
+
+  // ---------- RM 20: KAIZEN FITNESS (SLOW RAMP, CRICKET ON NON-JOG DAYS, ZERO DIET TILL JUN 2028) ----------
+  if (w === 1) {
+    add(20, "Jog 1", "Easy 15-min morning jog (slow pace, zero pressure)", "15m");
+    add(20, "Cricket 1", "Play 1 casual Cricket session on a non-jog day", "45m");
+    add(20, "Hydrate", "Drink 2.5L water/day (zero diet tracking until June 2028)", "5m");
+  } else if (w <= 13) {
+    const mins = w <= 5 ? 15 : (w <= 9 ? 16 : 18);
+    add(20, "Jog 1", `Morning Jog #1 — ${mins} min easy conversational pace`, `${mins}m`);
+    add(20, "Jog 2", `Morning Jog #2 — ${mins} min easy conversational pace`, `${mins}m`);
+    add(20, "Cricket 1", "Cricket session #1 on a non-jog day", "45m");
+    add(20, "Cricket 2", "Cricket session #2 on a non-jog day", "45m");
+    add(20, "Hydrate", "2.5L daily water check (no diet rules until Jun 2028)", "5m");
+  } else if (w <= 26) {
+    add(20, "Jog 1", "Morning Jog #1 — 20 min easy pace (internship-friendly)", "20m");
+    add(20, "Jog 2", "Morning Jog #2 — 20 min easy pace", "20m");
+    add(20, "Jog 3", "Optional Morning Jog #3 — 20 min (skip guilt-free if work heavy)", "20m");
+    add(20, "Cricket", "Weekend / non-jog day Cricket session", "45m");
+    add(20, "Hydrate", "2.5L daily water check (zero diet until Jun 2028)", "5m");
+  } else if (w <= 52) {
+    const jMin = w <= 39 ? 25 : 30;
+    const bwMin = w <= 39 ? 15 : 20;
+    add(20, "Jog 1", `Morning Jog #1 — ${jMin} min steady easy pace`, `${jMin}m`);
+    add(20, "Jog 2", `Morning Jog #2 — ${jMin} min steady easy pace`, `${jMin}m`);
+    add(20, "Jog 3", `Morning Jog #3 — ${jMin} min steady easy pace`, `${jMin}m`);
+    add(20, "Cricket", "Cricket session on a non-jog day", "45m");
+    add(20, "Mobility 1", `Bodyweight push/squat/core session #1 (${bwMin}m)`, `${bwMin}m`);
+    add(20, "Mobility 2", `Bodyweight push/squat/core session #2 (${bwMin}m)`, `${bwMin}m`);
+  } else {
+    add(20, "Gym 1", "Beginner Full-Body Gym Session #1 (light form focus)", "35m");
+    add(20, "Gym 2", "Beginner Full-Body Gym Session #2 (light form focus)", "35m");
+    add(20, "Gym 3", "Beginner Full-Body Gym Session #3 (light form focus)", "35m");
+    add(20, "Cricket/Jog", "Cricket or easy 20-min morning jog on a non-gym day", "30m");
+    if (w === 72) add(20, "Diet Prep", "Draft simple June 2028 Mumbai 1 BHK high-protein kitchen plan", "20m");
+  }
+
+  // ---------- RM 21: SLEEP & RECOVERY ----------
+  add(21, "Sleep", "Protect 7-hour sleep baseline on at least 5 nights this week", "Daily");
+  add(21, "Reset", "Sunday 20-min zero-screen mental reset & preview next week's tasks", "20m");
+
+  // Append any user-added custom tasks for this week
+  const customs = state.customTasks[w] || [];
+  customs.forEach(ct => tasks.push(ct));
+
+  return tasks;
+}
+
+function parseMinutes(effort) {
+  if (!effort || effort === "Daily") return 0;
+  const m = parseInt(String(effort).replace(/[^0-9]/g, ""), 10);
+  return isNaN(m) ? 0 : m;
+}
+
+
+// ==================== RENDERING: SHEET NAVIGATION ====================
+function setSheet(sheet) {
+  state.sheet = sheet;
+  saveState();
+  ["tasks", "milestones", "gantt"].forEach(s => {
+    document.getElementById(`sheet-${s}`).classList.toggle("hidden", s !== sheet);
+    document.getElementById(`tab-${s}`).classList.toggle("active", s === sheet);
+    const d = document.getElementById(`dock-${s}`);
+    if (d) d.classList.toggle("active", s === sheet);
+  });
+  document.getElementById("roadmapFilterCard").classList.toggle("hidden", sheet === "gantt");
+  renderAll();
+}
+
+function toggleFilters() {
+  state.filtersCollapsed = !state.filtersCollapsed;
+  saveState();
+  renderFilterStrip();
+}
+
+function selectRoadmap(id) {
+  state.selectedRoadmap = id;
+  saveState();
+  renderAll();
+}
+
+function renderFilterStrip() {
+  const grid = document.getElementById("rmFilterGrid");
+  const btn = document.getElementById("toggleFilterBtn");
+  grid.classList.toggle("collapsed", state.filtersCollapsed);
+  btn.textContent = state.filtersCollapsed ? "Show All 21 Filters" : "Hide Filters";
+
+  const weekTasks = getWeekTasks(state.week);
+  const countByRm = {};
+  const doneByRm = {};
+  weekTasks.forEach(t => {
+    countByRm[t.rm] = (countByRm[t.rm] || 0) + 1;
+    if (state.doneTasks[t.id]) doneByRm[t.rm] = (doneByRm[t.rm] || 0) + 1;
+  });
+
+  const msCountByRm = {};
+  MILESTONES.forEach(m => { msCountByRm[m.rm] = (msCountByRm[m.rm] || 0) + 1; });
+
+  let html = `<button class="rm-chip ${state.selectedRoadmap === 0 ? "active" : ""}"
+    style="${THEME_PALETTES[state.theme || 'dark'].allChipStyle}"
+    onclick="selectRoadmap(0)">
+    <span>All 21</span>
+    <span class="rm-badge">${state.sheet === "tasks" ? weekTasks.length : MILESTONES.length}</span>
+  </button>`;
+
+  ROADMAPS.forEach(r => {
+    const isSel = state.selectedRoadmap === r.id;
+    const th = CAT_THEME[r.cat] || CAT_THEME["Campus & Career"];
+    let badge = "";
+    if (state.sheet === "tasks") {
+      if (r.active) {
+        const tot = countByRm[r.id] || 0;
+        const dn = doneByRm[r.id] || 0;
+        badge = tot > 0 ? `${dn}/${tot}` : "—";
+      } else {
+        badge = r.badge || "2028+";
+      }
+    } else {
+      badge = `${msCountByRm[r.id] || 0} gates`;
+    }
+    html += `<button class="rm-chip ${!r.active ? "post-campus" : ""} ${isSel ? "active" : ""}"
+      style="--chip-bg:${th.bg}; --chip-bd:${th.bd}; --chip-tx:${th.tx}; --chip-dot:${th.main}; --chip-active:${th.main};"
+      onclick="selectRoadmap(${r.id})" title="${r.name} (${r.tf})">
+      <span class="chip-dot"></span>
+      <span class="rm-code">${r.code}</span>
+      <span>${r.short}</span>
+      <span class="rm-badge">${badge}</span>
+    </button>`;
+  });
+
+  grid.innerHTML = html;
+}
+
+// ==================== RENDERING: SHEET 1 (WEEKLY KAIZEN TASKS) ====================
+function initWeekControls() {
+  const sel = document.getElementById("weekSelect");
+  sel.innerHTML = WEEKS_META.map(wm =>
+    `<option value="${wm.w}">W${String(wm.w).padStart(2,"0")} · ${wm.start} – ${wm.end}</option>`
+  ).join("");
+
+  const cSel = document.getElementById("customRmSelect");
+  cSel.innerHTML = ROADMAPS.filter(r => r.active).map(r =>
+    `<option value="${r.id}">${r.code} · ${r.short}</option>`
+  ).join("");
+}
+
+function setWeek(w) {
+  state.week = Math.max(1, Math.min(75, w));
+  saveState();
+  renderAll();
+}
+
+function stepWeek(delta) {
+  setWeek(state.week + delta);
+}
+
+function toggleTask(taskId) {
+  if (state.doneTasks[taskId]) delete state.doneTasks[taskId];
+  else state.doneTasks[taskId] = true;
+  saveState();
+  renderFilterStrip();
+  renderTasksSheet();
+}
+
+function toggleGroup(rmId) {
+  const key = `g_${rmId}`;
+  state.collapsedGroups[key] = !state.collapsedGroups[key];
+  saveState();
+  renderTasksSheet();
+}
+
+function addCustomTask() {
+  const rm = parseInt(document.getElementById("customRmSelect").value, 10);
+  const tag = (document.getElementById("customTagInput").value || "Custom").trim();
+  const title = (document.getElementById("customTitleInput").value || "").trim();
+  const effort = (document.getElementById("customEffortInput").value || "15m").trim();
+  if (!title) {
+    showToast("Type a short task title first");
+    return;
+  }
+  if (!state.customTasks[state.week]) state.customTasks[state.week] = [];
+  state.customTasks[state.week].push({
+    id: `custom_${state.week}_${Date.now()}`,
+    rm, tag, title, effort, custom: true
+  });
+  document.getElementById("customTitleInput").value = "";
+  document.getElementById("customTagInput").value = "";
+  saveState();
+  showToast("Custom micro-task added");
+  renderAll();
+}
+
+function deleteCustomTask(taskId) {
+  const list = state.customTasks[state.week] || [];
+  state.customTasks[state.week] = list.filter(t => t.id !== taskId);
+  delete state.doneTasks[taskId];
+  saveState();
+  renderAll();
+}
+
+function renderTasksSheet() {
+  const wm = WEEKS_META[state.week - 1];
+  document.getElementById("weekSelect").value = state.week;
+
+  // Phase pills
+  document.getElementById("phasePills").innerHTML = PHASES.map(p =>
+    `<button class="phase-pill ${wm.phase === p.id ? "active" : ""}" onclick="setWeek(${p.firstWeek})">${p.label}</button>`
+  ).join("");
+
+  const curPhase = PHASES.find(p => p.id === wm.phase);
+  document.getElementById("kaizenBanner").innerHTML = `<span><strong>${curPhase.fitness}</strong></span><span style="font-family:var(--font-mono); font-size:11.5px;">W${String(wm.w).padStart(2,"0")} of 75</span>`;
+
+  // Update macro 29-gates circular ring
+  const totalMsDone = MILESTONES.filter(m => state.doneMilestones[m.id]).length;
+  updateRing("macroGatesCircle", "macroGatesPct", "macroGatesFrac", totalMsDone, MILESTONES.length, 32, "url(#gatesRingGrad)");
+
+  const allTasks = getWeekTasks(state.week);
+  const container = document.getElementById("taskGroupsContainer");
+
+  // If user selected a post-campus roadmap (2028–2038)
+  const selRm = ROADMAPS.find(r => r.id === state.selectedRoadmap);
+  if (selRm && !selRm.active) {
+    const relMs = MILESTONES.filter(m => m.rm === selRm.id);
+    const relDone = relMs.filter(m => state.doneMilestones[m.id]).length;
+    const th = CAT_THEME[selRm.cat] || CAT_THEME["SEBI & Certifications"];
+    updateRing("weekRingCircle", "weekRingPct", "weekRingFrac", relDone, relMs.length || 1, 41, th.main);
+    if (!relMs.length) {
+      document.getElementById("weekRingPct").textContent = selRm.badge || "2028+";
+      document.getElementById("weekRingFrac").textContent = "Future";
+    }
+    document.getElementById("weekProgressLabel").textContent = `${selRm.name}`;
+    document.getElementById("weekTimeLabel").textContent = `Post-Campus Roadmap · Active ${selRm.tf}`;
+    document.getElementById("weekCatBreakdown").innerHTML = `<span class="cat-stat-pill" style="background:${th.bg}; color:${th.tx}; border-color:${th.bd};">${selRm.cat}</span>`;
+    container.innerHTML = `<div class="future-card">
+      <h3>${selRm.name} (${selRm.tf})</h3>
+      <p>${selRm.details}</p>
+      <div style="font-size:12.5px; font-weight:600; color:var(--cat-sebi-tx); margin-bottom:6px;">Hard Cutoff Milestones Linked to This Roadmap:</div>
+      ${relMs.length ? `<ul style="margin:0 0 12px 18px; padding:0; font-size:12.5px; color:var(--text);">
+        ${relMs.map(m => `<li style="margin-bottom:4px;"><strong>${m.date}</strong> — ${m.title}: ${m.criteria}</li>`).join("")}
+      </ul>` : `<p style="font-size:12.5px;">Runs across ${selRm.tf}; track on the 12-Year Gantt view.</p>`}
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="jumpToGantt(${selRm.id})">View on 12-Year Gantt →</button>
+        <button class="btn-ghost" onclick="selectRoadmap(0)">Back to All Active Tasks</button>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const visibleTasks = state.selectedRoadmap === 0 ? allTasks : allTasks.filter(t => t.rm === state.selectedRoadmap);
+  const doneCount = visibleTasks.filter(t => state.doneTasks[t.id]).length;
+  const totalMins = visibleTasks.reduce((acc, t) => acc + parseMinutes(t.effort), 0);
+  const hrs = (totalMins / 60).toFixed(1);
+
+  const ringStroke = selRm ? (CAT_THEME[selRm.cat]?.main || "url(#weeklyRingGrad)") : "url(#weeklyRingGrad)";
+  updateRing("weekRingCircle", "weekRingPct", "weekRingFrac", doneCount, visibleTasks.length, 41, ringStroke);
+
+  const scopeTitle = selRm ? `${selRm.code} · ${selRm.short} (W${String(wm.w).padStart(2,"0")})` : `Week ${String(wm.w).padStart(2,"0")} Completion`;
+  document.getElementById("weekProgressLabel").textContent = `${scopeTitle} — ${doneCount} of ${visibleTasks.length} tasks done`;
+  document.getElementById("weekTimeLabel").textContent = `~${hrs} hrs budgeted (${totalMins} min) · ${wm.start} – ${wm.end}`;
+
+  // Category breakdown micro-pills
+  const catStats = {};
+  visibleTasks.forEach(t => {
+    const r = ROADMAPS.find(x => x.id === t.rm);
+    const cat = r ? r.cat : "Campus & Career";
+    if (!catStats[cat]) catStats[cat] = { done: 0, total: 0 };
+    catStats[cat].total += 1;
+    if (state.doneTasks[t.id]) catStats[cat].done += 1;
+  });
+  document.getElementById("weekCatBreakdown").innerHTML = Object.keys(catStats).map(cat => {
+    const th = CAT_THEME[cat];
+    const st = catStats[cat];
+    return `<span class="cat-stat-pill" style="background:${th.bg}; color:${th.tx}; border-color:${th.bd};">
+      <span class="cat-dot" style="background:${th.main}; width:7px; height:7px;"></span>
+      ${th.short}: ${st.done}/${st.total}
+    </span>`;
+  }).join("");
+
+  if (visibleTasks.length === 0) {
+    container.innerHTML = `<div class="card" style="color:var(--text-soft); text-align:center; padding:24px;">No scheduled tasks for <strong>${selRm ? selRm.name : ""}</strong> in W${String(state.week).padStart(2,"0")}. Use the quick-add bar above or switch weeks.</div>`;
+    return;
+  }
+
+  // Group by roadmap
+  const grouped = {};
+  visibleTasks.forEach(t => {
+    if (!grouped[t.rm]) grouped[t.rm] = [];
+    grouped[t.rm].push(t);
+  });
+
+  const rmOrder = Object.keys(grouped).map(Number).sort((a, b) => a - b);
+  container.innerHTML = rmOrder.map(rmId => {
+    const r = ROADMAPS.find(x => x.id === rmId);
+    const th = CAT_THEME[r.cat] || CAT_THEME["Campus & Career"];
+    const list = grouped[rmId];
+    const gDone = list.filter(t => state.doneTasks[t.id]).length;
+    const isCol = !!state.collapsedGroups[`g_${rmId}`];
+
+    return `<div class="rm-group" style="--grp-bg:${th.bg}; --grp-bd:${th.bd}; --grp-tx:${th.tx};">
+      <div class="rm-group-head" onclick="toggleGroup(${rmId})">
+        <div class="rm-group-left">
+          <span class="cat-dot" style="background:${th.main}"></span>
+          <span class="rm-group-title">${r.code} · ${r.short}</span>
+          <span style="font-size:11.5px; color:var(--text-muted);">(${r.cat})</span>
+        </div>
+        <div class="rm-group-right">
+          <span>${gDone}/${list.length}</span>
+          <span>${isCol ? "▸" : "▾"}</span>
+        </div>
+      </div>
+      <ul class="task-list ${isCol ? "collapsed" : ""}">
+        ${list.map(t => {
+          const isDone = !!state.doneTasks[t.id];
+          return `<li class="task-row ${isDone ? "done" : ""}">
+            <input type="checkbox" class="task-cb" id="cb_${t.id}" ${isDone ? "checked" : ""} onchange="toggleTask('${t.id}')" />
+            <span class="task-tag" style="--tag-bg:${th.bg}; --tag-tx:${th.tx}; --tag-bd:${th.bd};">${t.tag}</span>
+            <label class="task-text" for="cb_${t.id}">${t.title}</label>
+            <button type="button" class="task-help-btn" onclick="openInstructionModal('${t.id}')" title="View simple step-by-step instructions">Steps</button>
+            <span class="task-effort">${t.effort}</span>
+            ${t.custom ? `<button class="task-del" title="Remove custom task" onclick="deleteCustomTask('${t.id}')">×</button>` : ""}
+          </li>`;
+        }).join("")}
+      </ul>
+    </div>`;
+  }).join("");
+}
+
+// ==================== RENDERING: SHEET 2 (MILESTONES & CUTOFFS) ====================
+function toggleMilestone(msId) {
+  if (state.doneMilestones[msId]) delete state.doneMilestones[msId];
+  else state.doneMilestones[msId] = true;
+  saveState();
+  renderMilestones();
+}
+
+function jumpToWeek(weekNum) {
+  state.week = weekNum;
+  state.selectedRoadmap = 0;
+  setSheet("tasks");
+  showToast(`Jumped to W${String(weekNum).padStart(2,"0")}`);
+}
+
+function renderMilestones() {
+  const phaseVal = document.getElementById("msPhaseFilter").value;
+  const statusVal = document.getElementById("msStatusFilter").value;
+
+  const filteredByScope = MILESTONES.filter(m => {
+    if (state.selectedRoadmap !== 0 && m.rm !== state.selectedRoadmap) return false;
+    if (phaseVal !== "All" && m.phase !== phaseVal) return false;
+    return true;
+  });
+
+  const scopeDone = filteredByScope.filter(m => state.doneMilestones[m.id]).length;
+  updateRing("msRingCircle", "msRingPct", "msRingFrac", scopeDone, filteredByScope.length, 32, "url(#msRingGrad)");
+
+  const totalDone = MILESTONES.filter(m => state.doneMilestones[m.id]).length;
+  document.getElementById("msCounter").textContent = `${scopeDone} / ${filteredByScope.length} Gates Cleared`;
+  document.getElementById("msSubLabel").textContent = (state.selectedRoadmap === 0 && phaseVal === "All")
+    ? `Overall master progress across 2027–2038`
+    : `Filtered view · Total overall cleared: ${totalDone} / ${MILESTONES.length}`;
+
+  const filtered = filteredByScope.filter(m => {
+    const isDone = !!state.doneMilestones[m.id];
+    if (statusVal === "Pending" && isDone) return false;
+    if (statusVal === "Completed" && !isDone) return false;
+    return true;
+  });
+
+  const tbody = document.getElementById("msTableBody");
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--text-soft);">No milestones match the active filters.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(m => {
+    const r = ROADMAPS.find(x => x.id === m.rm);
+    const isDone = !!state.doneMilestones[m.id];
+    const dot = CAT_COLORS[r.cat] || THEME_PALETTES[state.theme || "dark"].fallbackDot;
+    const wkCell = m.weekNum
+      ? `<button class="wk-jump" onclick="jumpToWeek(${m.weekNum})" title="Jump to ${m.wk} in Weekly Tasks">${m.wk} ↗</button>`
+      : `<span class="wk-static">${m.wk}</span>`;
+
+    return `<tr class="${isDone ? "ms-done" : ""}">
+      <td style="font-family:var(--font-mono); font-weight:600; white-space:nowrap;">${m.date}</td>
+      <td>${wkCell}</td>
+      <td style="white-space:nowrap;"><span class="cat-dot" style="background:${dot}; display:inline-block; margin-right:5px;"></span>${r.code} · ${r.short}</td>
+      <td style="font-weight:600;">${m.title}</td>
+      <td style="color:var(--text-muted);">${m.criteria}</td>
+      <td><button class="status-pill ${isDone ? "done" : ""}" onclick="toggleMilestone(${m.id})">${isDone ? "✓ Completed" : "Pending"}</button></td>
+    </tr>`;
+  }).join("");
+}
+
+// ==================== RENDERING: SHEET 3 (ROADMAP GANTT) ====================
+function ymToMonthIndex(ym) {
+  const [y, m] = ym.split("-").map(Number);
+  return y * 12 + (m - 1);
+}
+
+function setGanttRange(range) {
+  state.ganttRange = range;
+  saveState();
+  renderGantt();
+}
+
+function setGanttCat(cat) {
+  state.ganttCat = cat;
+  saveState();
+  renderGantt();
+}
+
+function selectGanttRm(id) {
+  state.selectedGanttRm = id;
+  saveState();
+  renderGantt();
+}
+
+function jumpToGantt(rmId) {
+  state.selectedGanttRm = rmId;
+  state.ganttRange = "master";
+  state.ganttCat = "All";
+  setSheet("gantt");
+}
+
+function renderGantt() {
+  document.getElementById("gantt-btn-master").classList.toggle("active", state.ganttRange === "master");
+  document.getElementById("gantt-btn-campus").classList.toggle("active", state.ganttRange === "campus");
+
+  const cats = ["All", "Campus & Career", "SEBI & Certifications", "AI, Content & Growth", "Finance & Wellness"];
+  document.getElementById("ganttCatPills").innerHTML = cats.map(c =>
+    `<button class="phase-pill ${state.ganttCat === c ? "active" : ""}" onclick="setGanttCat('${c}')">${c}</button>`
+  ).join("");
+
+  const minM = ymToMonthIndex("2027-01");
+  const maxM = state.ganttRange === "campus" ? ymToMonthIndex("2028-06") + 1 : ymToMonthIndex("2038-12") + 1;
+  const spanM = maxM - minM;
+
+  let ticks = [];
+  if (state.ganttRange === "master") {
+    for (let y = 2027; y <= 2039; y++) {
+      const m = ymToMonthIndex(`${y}-01`);
+      if (m <= maxM) ticks.push({ pct: ((m - minM) / spanM) * 100, label: String(y) });
+    }
+  } else {
+    const labels = ["Jan 27","Apr 27","Jul 27","Oct 27","Jan 28","Apr 28","Jul 28"];
+    const yms = ["2027-01","2027-04","2027-07","2027-10","2028-01","2028-04","2028-07"];
+    yms.forEach((ym, i) => {
+      const m = ymToMonthIndex(ym);
+      if (m <= maxM) ticks.push({ pct: ((m - minM) / spanM) * 100, label: labels[i] });
+    });
+  }
+
+  const visibleRms = ROADMAPS.filter(r => {
+    if (state.ganttCat !== "All" && r.cat !== state.ganttCat) return false;
+    if (state.ganttRange === "campus") {
+      return ymToMonthIndex(r.start) < maxM;
+    }
+    return true;
+  });
+
+  const visibleGates = GATES.filter(g => {
+    const gm = ymToMonthIndex(g.date);
+    return gm >= minM && gm <= maxM;
+  });
+
+  const axisHtml = `<div class="gantt-axis">
+    ${ticks.map(t => `<span class="gantt-tick" style="left:${t.pct}%">${t.label}</span>`).join("")}
+  </div>`;
+
+  const gateOverlayHtml = `<div style="position:absolute; top:0; bottom:0; left:255px; right:0; pointer-events:none;">
+    ${visibleGates.map((g, idx) => {
+      const pct = ((ymToMonthIndex(g.date) - minM) / spanM) * 100;
+      const topOff = idx % 2 === 0 ? -24 : -10;
+      return `<div class="gantt-gate-line" style="left:${pct}%">
+        <span class="gantt-gate-tag" style="top:${topOff}px" title="${g.desc}">${g.label}</span>
+      </div>`;
+    }).join("")}
+  </div>`;
+
+  const rowsHtml = visibleRms.map(r => {
+    const sM = Math.max(minM, ymToMonthIndex(r.start));
+    const eM = Math.min(maxM, ymToMonthIndex(r.end) + 1);
+    const leftPct = ((sM - minM) / spanM) * 100;
+    const widthPct = Math.max(1.2, ((eM - sM) / spanM) * 100);
+    const color = CAT_COLORS[r.cat] || THEME_PALETTES[state.theme || "dark"].fallbackBar;
+    const isSel = state.selectedGanttRm === r.id;
+
+    return `<div class="gantt-row ${isSel ? "selected" : ""}" onclick="selectGanttRm(${r.id})" title="${r.name} (${r.tf}) — ${r.details}">
+      <div class="gantt-label">${r.code} · ${r.short}</div>
+      <div class="gantt-track">
+        <div class="gantt-bar" style="left:${leftPct}%; width:${widthPct}%; background:${color};">
+          ${widthPct > 12 ? r.tf : ""}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("ganttChartArea").innerHTML = `
+    <div style="padding-top:22px; position:relative;">
+      ${axisHtml}
+      <div class="gantt-rows">
+        ${gateOverlayHtml}
+        ${rowsHtml}
+      </div>
+    </div>`;
+
+  const sel = ROADMAPS.find(r => r.id === state.selectedGanttRm) || visibleRms[0] || ROADMAPS[0];
+  const selMs = MILESTONES.filter(m => m.rm === sel.id);
+  const th = CAT_THEME[sel.cat] || CAT_THEME["Campus & Career"];
+  document.getElementById("ganttDetailBox").innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:6px;">
+      <div style="font-weight:700; font-size:14.5px; color:${th.tx};">${sel.name}</div>
+      <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">${sel.cat} · ${sel.tf}</div>
+    </div>
+    <div style="font-size:13px; color:var(--text-muted); margin-bottom:8px;">${sel.details}</div>
+    ${selMs.length ? `<div style="font-size:12px; color:var(--text-soft);"><strong>Hard Cutoff Gates:</strong> ${selMs.map(m => `${m.date} (${m.title})`).join(" · ")}</div>` : ""}
+  `;
+}
+
+// ==================== BACKUP / RESTORE / CSV EXPORT ====================
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Kaizen_Dashboard_Backup_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast("Progress backup downloaded (.json)");
+}
+
+function importBackup(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      state = Object.assign(state, parsed);
+      saveState();
+      renderAll();
+      showToast("Progress restored successfully");
+    } catch (err) {
+      showToast("Invalid JSON backup file");
+    }
+  };
+  reader.readAsText(file);
+  evt.target.value = "";
+}
+
+function exportCSV() {
+  let csv = "";
+  let fname = "";
+  if (state.sheet === "milestones") {
+    csv = "Cutoff Date,Week/Stage,Phase,Roadmap,Milestone,Pass Criteria,Status\n";
+    MILESTONES.forEach(m => {
+      const r = ROADMAPS.find(x => x.id === m.rm);
+      const st = state.doneMilestones[m.id] ? "Completed" : "Pending";
+      const row = [m.date, m.wk, m.phase, `${r.code} ${r.short}`, m.title, m.criteria, st]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      csv += row + "\n";
+    });
+    fname = "Kaizen_29_Milestones_Cutoffs.csv";
+  } else {
+    const wm = WEEKS_META[state.week - 1];
+    const tasks = getWeekTasks(state.week);
+    csv = "Week,Date Range,Roadmap,Tag,Task,Effort,Status\n";
+    tasks.forEach(t => {
+      const r = ROADMAPS.find(x => x.id === t.rm);
+      const st = state.doneTasks[t.id] ? "Done" : "Pending";
+      const row = [`W${String(wm.w).padStart(2,"0")}`, `${wm.start} - ${wm.end}`, `${r.code} ${r.short}`, t.tag, t.title, t.effort, st]
+        .map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      csv += row + "\n";
+    });
+    fname = `Kaizen_W${String(wm.w).padStart(2,"0")}_Tasks.csv`;
+  }
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+  showToast(`Exported ${fname}`);
+}
+
+
+// ==================== STEP-BY-STEP TASK INSTRUCTIONS POPUP ====================
+let __activeModalTaskId = null;
+let __lastTriggerEl = null;
+
+function buildTaskInstructions(task) {
+  const title = task.title || "";
+  const lower = title.toLowerCase();
+  const tag = (task.tag || "").toUpperCase();
+  const rm = ROADMAPS.find(r => r.id === task.rm) || { code: "00", short: "General", cat: "Campus & Career" };
+
+  if (task.custom) {
+    return {
+      objective: `Finish "${title}" cleanly and leave a verifiable artifact so next week starts without friction.`,
+      steps: [
+        "Open the single file, doc, or app directly tied to this task; close unrelated tabs.",
+        "Write a 1-line 'done state' at the top so you know when to stop.",
+        `Complete the smallest concrete slice of "${title}" first (no polishing yet).`,
+        "Double-check numbers, names, or links against the source.",
+        "Save/export your output and tick the checkbox."
+      ],
+      resources: [
+        "Your weekly Kaizen notes doc / scratchpad",
+        "Source file or link referenced in the task"
+      ],
+      tip: "If you stall for >3 minutes, shrink the first step to a 5-minute draft."
+    };
+  }
+
+  // RM 05 / 06: NISM Exams, Chapters, Numericals, Mocks & Exam Day
+  if (lower.includes("nism-xv") || lower.includes("x-a") || lower.includes("x-b") || tag === "MOCK" || tag === "EXAM" || tag === "NUMERICALS" || tag === "BOOK") {
+    if (tag === "BOOK") {
+      return {
+        objective: "Lock your exam date and center early enough to protect your mock-to-exam runway.",
+        steps: [
+          "Log in to the NISM certification portal with your registered credentials.",
+          "Confirm your 3 most recent timed mock scores are trending at or above 80%.",
+          "Pick a date/slot that leaves buffer for MBA exams and travel.",
+          "Verify your name spelling matches your government ID and pay the fee.",
+          "Download the admit/receipt PDF into your Certifications vault and set a calendar reminder."
+        ],
+        resources: [
+          "Official NISM Certification Portal",
+          "Your mock-score tracker sheet",
+          "Government Photo ID & SEBI/NISM compliance folder"
+        ],
+        tip: "Book at a time of day when your mental energy is highest."
+      };
+    }
+    if (tag === "EXAM") {
+      return {
+        objective: "Clear the certification exam with calm pacing and zero paperwork mistakes.",
+        steps: [
+          "Pack government ID, admit card/confirmation, and permitted stationery the night before.",
+          "Sleep at least 7 hours and eat a familiar, light meal before leaving.",
+          "Reach the test center 30–45 minutes early to clear security without rushing.",
+          "During the test, answer high-confidence questions first and flag calculation-heavy ones.",
+          "Use the last 10 minutes to re-check flagged items and regulatory exceptions.",
+          "Download/save the scorecard & pass certificate and log the 3-year CPE renewal date."
+        ],
+        resources: [
+          "NISM Exam Admit Card & Fee Receipt",
+          "Original Valid Photo ID",
+          "3-Year CPE Renewal Tracker"
+        ],
+        tip: "Avoid learning brand-new formulas in the final 30 minutes before entry."
+      };
+    }
+    if (tag === "MOCK") {
+      return {
+        objective: "Measure true exam readiness under realistic time pressure and isolate error patterns.",
+        steps: [
+          "Close notes, browser tabs, and AI assistants; enable Do Not Disturb on your phone.",
+          "Start a strict countdown timer matching the exam's per-question pace.",
+          "Answer every question; mark any guess or borderline item with a 'G' or 'R' tag.",
+          "Submit and record raw score, accuracy %, and time spent per section.",
+          "For every wrong answer, write why you missed it (concept gap, misread, or math slip).",
+          "Turn the top 3 recurring misses into tomorrow's 15-minute flash drill."
+        ],
+        resources: [
+          "Official NISM Workbook PDF (for post-test verification only)",
+          "Timed Mock Question Bank",
+          "Error-Log / Mistake Ledger"
+        ],
+        tip: "Treat 80%+ across 3 consecutive mocks as your green light for exam day."
+      };
+    }
+    return {
+      objective: "Build durable recall of the syllabus chapter and regulatory/math rules—not just passive highlighting.",
+      steps: [
+        "Open the chapter and skim headings, tables, and summary boxes for 2 minutes.",
+        "Read one subsection at a time; underline only definitions, thresholds, or exceptions.",
+        "Close the PDF and write 3–5 plain-language bullet takeaways from memory.",
+        "Work through any worked examples/formulas by hand before checking the solution.",
+        "Attempt the end-of-chapter or timed MCQs and log every miss in your error sheet."
+      ],
+      resources: [
+        "Official NISM Workbook PDF (Series XV / X-A / X-B)",
+        "SEBI (Research Analysts) / IA Regulations summary notes",
+        "Formula & Mistake Log"
+      ],
+      tip: "Active recall right after reading cuts re-reading time in half."
+    };
+  }
+
+  // RM 01: MBA Academics (RMD, LAB, IEP, Core, Electives, Intern)
+  if (task.rm === 1) {
+    return {
+      objective: "Stay CP-ready and convert classroom cases into reusable SEBI/finance/ops notes.",
+      steps: [
+        "Open the assigned case PDF, deck, or statutory reading and check the professor's discussion questions.",
+        "Identify the core decision/tension and pull 2–3 supporting numbers or facts from the text.",
+        "Draft 2 crisp CP (Class Participation) talking points—one direct answer, one caveat/risk.",
+        "After class, log any formula, precedent, or framework tweak in your subject note.",
+        "Tag any SEBI, valuation, or AI-workflow insight so you can reuse it later."
+      ],
+      resources: [
+        "IIM Trichy LMS / Course Pack & Case Readings",
+        "Subject-wise CP & Formula Vault",
+        "MCA / SEBI / RBI primary filings (when referencing law or macro)"
+      ],
+      tip: "Keep CP notes short enough to scan in 10 seconds when your hand goes up."
+    };
+  }
+
+  // RM 02: Internships, Placements & NOC
+  if (task.rm === 2) {
+    return {
+      objective: "Protect your non-securities career track while keeping NOC and UPSI boundaries crystal clear.",
+      steps: [
+        "Verify the target role/company is non-securities (no brokerages, AMCs, PMS, or IB conflicts).",
+        "Pull concrete metrics or artifacts (numbers, deliverables, timelines) before drafting outreach or bullets.",
+        "Write or update the specific bullet, shortlist row, or question using action + metric + impact.",
+        "If discussing outside work/NOC, keep wording factual, written, and aligned with company policy.",
+        "Log any employer/client names in your restricted-list reference note."
+      ],
+      resources: [
+        "Master CV & Quantified Impact Tracker",
+        "Target Non-Securities Company Matrix",
+        "Employer NOC & Conflict-of-Interest Checklist"
+      ],
+      tip: "Never assume verbal approval on outside activities—always document written terms."
+    };
+  }
+
+  // RM 04: Micro-Hustle #2 (Excel/KPI & No-Code AI)
+  if (task.rm === 4) {
+    return {
+      objective: "Ship client-ready Excel/KPI or automation value while staying strictly non-SEBI and under 7 hrs/wk.",
+      steps: [
+        "Confirm the deliverable is purely operational/analytics (zero stock tips or investment advice).",
+        "Load anonymized or sample data and verify column types, dates, and blank handling.",
+        "Build or update the formula, Power Query step, or workflow node and test on edge cases.",
+        "Confirm the 10-point non-SEBI invoice/scope disclaimer is visible on quotes and bills.",
+        "Send the message/deliverable and log status + hours spent in your tracker."
+      ],
+      resources: [
+        "Excel / Power Query KPI Template Library",
+        "n8n / Automation Workflow Notes",
+        "Standard Invoice & Non-SEBI Disclaimer Template"
+      ],
+      tip: "Productize fixes into templates on the first client so repeat orders take minutes."
+    };
+  }
+
+  // RM 07: 30-Day-Lagged Educational Blog & Waitlist
+  if (task.rm === 7) {
+    return {
+      objective: "Publish accurate, 30-day-lagged educational teardowns that grow your salaried waitlist safely.",
+      steps: [
+        "Check the date of every price, chart, and market quote—confirm it is strictly >=30 days old.",
+        "Verify zero live calls, targets, or implied buy/sell recommendations appear anywhere.",
+        "Structure the post: Context -> Mechanics/Numbers -> Common Mistake -> Takeaway.",
+        "Cross-check all ratios and filing dates against primary disclosures.",
+        "Publish, verify the waitlist signup CTA works, and record subscriber count."
+      ],
+      resources: [
+        "BSE / NSE Historical Filings & Annual Reports",
+        "30-Day Lag Compliance Checklist (SEBI May 2026 circular)",
+        "Blog / Newsletter Draft & Waitlist Analytics"
+      ],
+      tip: "Explain *how* to read a footnote rather than what to do with a ticker."
+    };
+  }
+
+  // RM 08: Agentic AI, Python/RAG & Reg 25 Stack
+  if (task.rm === 8) {
+    return {
+      objective: "Build a reproducible, zero-PII technical component that reduces manual research/compliance drag.",
+      steps: [
+        "Activate your Python/project environment and confirm sample inputs are in a local test folder.",
+        "Strip or mock any client PII, PANs, account numbers, or confidential credentials before running.",
+        "Implement/run this single module first; avoid chaining unrelated refactors in the same pass.",
+        "Spot-check outputs against raw source text to catch parsing or hallucination errors.",
+        "Save/commit the code and record any hash/timestamped audit behavior."
+      ],
+      resources: [
+        "Local Git Repo & Python/pandas Workspace",
+        "Zero-Retention LLM API Docs & Prompt Specs",
+        "SEBI Reg 19(vii), Reg 24(7) & Reg 25 Archive Spec"
+      ],
+      tip: "A small script with a 20-filing accuracy check beats an unverified agent pipeline."
+    };
+  }
+
+  // RM 09: Equity Mastery & SEBI Part-Time RA
+  if (task.rm === 9) {
+    return {
+      objective: "Produce verifiable forensic/valuation work or clean RAASB filing documentation.",
+      steps: [
+        "Pull primary filings (Annual Report, notes to accounts, concall transcript, or RAASB form).",
+        "Reconcile key figures (revenue, CFO vs. PAT, debt, RPTs, pledged shares) before modeling.",
+        "Run the specific valuation, forensic, or compliance check required by this task.",
+        "Attach source links/page numbers to every claim and note unresolved questions.",
+        "Store the output in your dated research or RA compliance folder."
+      ],
+      resources: [
+        "BSE / NSE Filings & Screener Primary Exports",
+        "3-Statement / DCF & Beneish M-Score Workbook",
+        "BSE RAASB Part-Time RA Checklist & Lien FD Records"
+      ],
+      tip: "If a footnote is unclear, flag it as an open question rather than smoothing it."
+    };
+  }
+
+  // RM 17: Legal, Compliance & Governance
+  if (task.rm === 17) {
+    return {
+      objective: "Turn a regulatory rule into a concrete Do/Don't check before it causes an audit issue.",
+      steps: [
+        "Read the cited regulation or circular section and note who it covers and any exemptions.",
+        "Translate it into 1 'Allowed' rule and 1 'Blocked' rule in plain words.",
+        "Check your current drafts, disclosures, restricted list, or archive for drift.",
+        "Update the relevant SOP/checklist file and note the review date."
+      ],
+      resources: [
+        "SEBI (Research Analysts) Regulations & Circulars",
+        "BSE RAASB Investor Charter / SCORES / SmartODR Links",
+        "Internal Compliance & Restricted-List Log"
+      ],
+      tip: "When a rule feels ambiguous, pause the output and log it for CA/CS/compliance review."
+    };
+  }
+
+  // RM 18: Client Acquisition, Brand & Distribution
+  if (task.rm === 18) {
+    return {
+      objective: "Build trust with salaried 24–38 investors using clear, compliant educational positioning.",
+      steps: [
+        "Anchor the post or reply to one real investor question (tax, asset mix, fee clarity, or risk).",
+        "Keep claims modest, sourced, and free of guaranteed-return or urgency framing.",
+        "Add a clear context/educational note and link to your compliant hub if appropriate.",
+        "Log useful reader questions to seed future research or FAQ notes."
+      ],
+      resources: [
+        "Content Calendar & Salaried Persona Notes",
+        "Approved Disclaimers & PaRRVA Reference Copy",
+        "LinkedIn / X / Substack Drafts"
+      ],
+      tip: "Clarity about risks and limitations attracts long-term subscribers far better than hype."
+    };
+  }
+
+  // RM 19: Personal Finance, Loan, Insurance & Move-In
+  if (task.rm === 19) {
+    return {
+      objective: "Keep cash flows, ring-fenced buckets, and tax/insurance deadlines accurate with minimal overhead.",
+      steps: [
+        "Open your ledger, banking app, or policy/tax tracker.",
+        "Enter exact amounts, dates, and account labels—no estimates if statements are available.",
+        "Verify personal, Micro-Hustle #2, and RA/FD funds remain separated.",
+        "Flag any upcoming renewal, advance-tax date, or shortfall early."
+      ],
+      resources: [
+        "Personal Cash-Flow & Loan (6.75% SI) Sheet",
+        "Term & Health Insurance Policy Docs",
+        "Advance Tax / GST & Ring-Fenced FD Tracker"
+      ],
+      tip: "A 10-minute weekly reconciliation prevents end-of-quarter surprises."
+    };
+  }
+
+  // RM 20: Kaizen Fitness
+  if (task.rm === 20) {
+    return {
+      objective: "Protect consistency and injury-free momentum at the exact Kaizen stage for this phase.",
+      steps: [
+        "Put on shoes/gear and start with 2–3 minutes of easy mobility/warm-up.",
+        "Keep intensity conversational—do not turn an easy jog or session into a max effort.",
+        "Hit the planned time/sets and stop on schedule.",
+        "Check off the session; if fatigued, swap to lighter movement rather than quitting."
+      ],
+      resources: [
+        "Phase Kaizen Fitness Banner (top of Weekly Tasks)",
+        "Running Shoes / Training Gear & Water Bottle",
+        "Weekly Habit Log"
+      ],
+      tip: "Consistency across months beats one heroic workout followed by soreness."
+    };
+  }
+
+  // RM 21: Sleep & Recovery
+  if (task.rm === 21) {
+    return {
+      objective: "Restore cognitive stamina and prevent multi-track burnout across MBA + RA + build work.",
+      steps: [
+        "Set a realistic wind-down alarm 30 minutes before target bedtime.",
+        "Do a quick 3-bullet brain dump of open loops so they aren't rehearsed in bed.",
+        "Dim screens and keep the room cool/quiet.",
+        "Preview next week's top 2 priorities on Sunday so Monday starts calm."
+      ],
+      resources: [
+        "Bedtime / Wind-Down Alarm",
+        "Sunday Reset Scratchpad",
+        "Next Week's Task Preview"
+      ],
+      tip: "Protecting sleep is a force multiplier for NISM accuracy and CP sharpness."
+    };
+  }
+
+  return {
+    objective: `Complete "${title}" under ${rm.code} · ${rm.short} with a clear, verifiable output.`,
+    steps: [
+      "Gather the exact file, link, or dataset needed for this task.",
+      `Execute "${title}" in one focused block.`,
+      "Record a 1-line summary or next action and mark complete."
+    ],
+    resources: [
+      `${rm.code} · ${rm.short} working folder`,
+      "Weekly Kaizen notes"
+    ],
+    tip: "Time-box to the effort badge and stop cleanly when done."
+  };
+}
+
+function openInstructionModal(taskId) {
+  const tasks = getWeekTasks(state.week);
+  const task = tasks.find(t => t.id === taskId);
+  if (!task) return;
+
+  __activeModalTaskId = taskId;
+  __lastTriggerEl = document.activeElement;
+
+  const rm = ROADMAPS.find(r => r.id === task.rm) || { code: "00", short: "Task", cat: "Campus & Career" };
+  const th = CAT_THEME[rm.cat] || CAT_THEME["Campus & Career"];
+  const guide = buildTaskInstructions(task);
+
+  document.getElementById("instrBadges").innerHTML = `
+    <span class="task-tag" style="--tag-bg:${th.bg}; --tag-tx:${th.tx}; --tag-bd:${th.bd};">${rm.code} · ${rm.short}</span>
+    <span class="task-tag">${task.tag}</span>
+    <span class="task-effort">${task.effort}</span>
+  `;
+  document.getElementById("instrTitle").textContent = task.title;
+  document.getElementById("instrSummary").textContent = guide.objective;
+  document.getElementById("instrSteps").innerHTML = guide.steps.map(s => `<li>${s}</li>`).join("");
+
+  const resWrap = document.getElementById("instrResourcesWrap");
+  const resList = document.getElementById("instrResources");
+  if (guide.resources && guide.resources.length) {
+    resWrap.style.display = "";
+    resList.innerHTML = guide.resources.map(r => `<li>${r}</li>`).join("");
+  } else {
+    resWrap.style.display = "none";
+  }
+
+  document.getElementById("instrTip").innerHTML = `<strong>Quick tip:</strong> ${guide.tip}`;
+
+  const isDone = !!state.doneTasks[taskId];
+  const doneBtn = document.getElementById("instrToggleDoneBtn");
+  doneBtn.textContent = isDone ? "✓ Completed (Undo)" : "Mark Done";
+
+  const backdrop = document.getElementById("instrBackdrop");
+  backdrop.classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("instrCloseBtn").focus(), 40);
+}
+
+function closeInstructionModal() {
+  const backdrop = document.getElementById("instrBackdrop");
+  backdrop.classList.remove("open");
+  document.body.style.overflow = "";
+  __activeModalTaskId = null;
+  if (__lastTriggerEl && typeof __lastTriggerEl.focus === "function") {
+    __lastTriggerEl.focus();
+  }
+  __lastTriggerEl = null;
+}
+
+function handleBackdropClick(evt) {
+  if (evt.target && evt.target.id === "instrBackdrop") {
+    closeInstructionModal();
+  }
+}
+
+function toggleTaskFromModal() {
+  if (!__activeModalTaskId) return;
+  toggleTask(__activeModalTaskId);
+  const isDone = !!state.doneTasks[__activeModalTaskId];
+  document.getElementById("instrToggleDoneBtn").textContent = isDone ? "✓ Completed (Undo)" : "Mark Done";
+}
+
+document.addEventListener("keydown", (evt) => {
+  if (evt.key === "Escape" && __activeModalTaskId) {
+    closeInstructionModal();
+  }
+});
+
+// ==================== MASTER RENDER ====================
+function renderAll() {
+  renderFilterStrip();
+  if (state.sheet === "tasks") renderTasksSheet();
+  else if (state.sheet === "milestones") renderMilestones();
+  else renderGantt();
+}
+
+// Boot
+loadState();
+applyTheme(state.theme || "dark");
+initWeekControls();
+setSheet(state.sheet);
+idbHydrate((saved) => {
+  const localDone = Object.keys(state.doneTasks || {}).length;
+  const idbDone = Object.keys(saved.doneTasks || {}).length;
+  if (idbDone > localDone || (!localStorage.getItem(STORAGE_KEY) && saved)) {
+    state = Object.assign(state, saved);
+    applyTheme(state.theme || "dark");
+    setSheet(state.sheet || "tasks");
+    renderAll();
+  }
+});
+</script>
+</body>
+</html>
